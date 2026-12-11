@@ -1,0 +1,4 @@
+- insert:
+    - id: xiuxian-chronicle
+      name: '@local/dsh-cultivation-chronicle'
+      config: {}
