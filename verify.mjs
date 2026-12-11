@@ -17,7 +17,7 @@ const marker = "    return {\n      inject: ['slots', 'locale', 'layout', 'sessi
 assert.ok(source.includes(marker), 'test hook must track the active Client inject contract');
 const testedSource = source.replace(marker, `    return {
       __test: {
-        normalizeData, mergeData, totalEarned, realmFor, percentFor, progressText, cumulativeGate,
+        normalizeData, mergeData, totalEarned, realmFor, percentFor, progressText, widgetProgress, cumulativeGate,
         normalizeRanges, intervalLength, observeUsage, applySessionList, hydrate, persistNow,
         changeCharacter, unwrapRemote, findProfileNamespace, PORTRAITS, portraitPools,
         portraitIndexFor, normalizeAvatar, avatarFileError, avatarCrop, saveCharacterDraft,
@@ -131,7 +131,7 @@ function engine({ data = defaultData(), remote = {}, prepared = true, storage = 
 }
 
 const checks = {};
-assert.equal(pkg.version, '0.5.8');
+assert.equal(pkg.version, '0.5.9');
 assert.ok(requireDsh('semver').satisfies(JSON.parse(fs.readFileSync(path.join(dshRoot, 'package.json'), 'utf8')).version, pkg.engines.dsh));
 assert.equal(requireDsh('js-yaml').load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))[0].insert[0].name, pkg.name);
 assert.equal(pkg.dsh.client.platform, 'web', 'Web is the GUI contract for Browser, Desktop and DSHA WebView');
@@ -213,11 +213,16 @@ checks.manifestAndStaticUi = 'pass';
   assert.equal(qi.within, 9999); assert.equal(qi.requirement, 10000); assert.equal(api.percentFor(9999), 99.99);
   const foundation = api.realmFor(12500);
   assert.equal(foundation.name, '筑基'); assert.equal(foundation.within, 2500); assert.equal(foundation.requirement, 90000);
-  assert.equal(api.progressText(12500), '2,500 / 90,000', 'progress is the interval inside the realm, not the lifetime total');
-assert.ok(!source.includes('progressText(view.totalTokens, true)'), 'the widget no longer prints the raw interval pair');
+  assert.equal(api.progressText(12500), '2,500 / 90,000', 'the panel prints the interval inside the realm, not the lifetime total');
+assert.ok(!source.includes('progressText(view.totalTokens, true)'), 'progressText takes no compact flag');
 assert.ok(source.includes("translate('thisRealm')") && source.includes("translate('remaining')"), 'both clients label the numbers they print');
 assert.ok(!source.includes('/ 10) / 10}%`'), 'no bare percentage readouts are left in the UI');
-assert.ok(source.includes('compactNumber(realm.within)} / ${compactNumber(realm.requirement)'), 'the widget prints concrete token counts');
+assert.equal(api.widgetProgress(173400000), '173.4M / 1B', 'the widget prints lifetime tokens against the next absolute gate');
+assert.equal(api.widgetProgress(9999), '10K / 10K', 'below the first gate the badge still shows the target');
+assert.equal(api.widgetProgress(0), '0 / 10K', 'the first gate is the target from zero');
+assert.equal(api.widgetProgress(100000000000), '已至飞升', 'the badge falls back to the terminal label at the last realm');
+assert.ok(source.includes('widgetProgress(view.totalTokens)'), 'both the badge label and its text use the same formatter');
+assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge no longer reads the realm interval');
   assert.ok(api.percentFor(99999) > 99.9 && api.percentFor(99999) < 100);
   assert.equal(api.cumulativeGate(1), 10000); assert.equal(api.cumulativeGate(8), 100000000000);
   assert.equal(api.realmFor(100000000000).name, '飞升');

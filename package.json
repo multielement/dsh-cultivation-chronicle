@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-cultivation-chronicle",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "private": true,
   "type": "module",
   "description": "Live cultivation progress with random gender portraits and custom uploaded avatars",

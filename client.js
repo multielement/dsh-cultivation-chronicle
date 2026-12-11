@@ -516,6 +516,12 @@ window.__ModuleLoader__.load({
       const realm = realmFor(total);
       return realm.requirement ? `${formatNumber(realm.within)} / ${formatNumber(realm.requirement)}` : translate('noNext');
     }
+    // The compact badge answers a different question than the panel: how much has been earned
+    // in total against the absolute gate of the next realm. Never the interval, never a percent.
+    function widgetProgress(total) {
+      const realm = realmFor(total);
+      return realm.requirement ? `${compactNumber(total)} / ${compactNumber(realm.threshold)}` : translate('noNext');
+    }
     // Choose artwork once per Client module; every rendered avatar shares it.
     const PORTRAITS = [
       { name: "黑发白领术师", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-01-dark-haired-mage-f47e874c76da.webp") },
@@ -676,8 +682,8 @@ window.__ModuleLoader__.load({
       }
       return h(React.Fragment, null, styles(),
         h('div', { className: 'xiu-overlay', ref: anchor, style: point ? { left: point.x, top: point.y, right: 'auto' } : undefined },
-          h('button', { className: `xiu-widget${inPanel ? ' returning' : ''}`, type: 'button', 'data-mobile-nav-dragging': '', onPointerDown: startDrag, onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: endDrag, onClick: () => { if (!dragged.current) togglePanel(); dragged.current = false; }, title: `${view.data.character.name} · ${translate(inPanel ? 'backToSession' : 'openPanel')}`, 'aria-label': `${translate(inPanel ? 'backToSession' : 'openPanel')} · ${realm.name} · ${progressText(view.totalTokens)} · ${realm.requirement ? `${compactNumber(realm.within)} / ${compactNumber(realm.requirement)}` : translate('noNext')}` },
-            avatar(view.data.character.gender, 24, view.data.character.avatar), h('span', { className: 'xiu-widget-text' }, h('strong', null, realm.name), h('small', null, realm.requirement ? `${compactNumber(realm.within)} / ${compactNumber(realm.requirement)}` : translate('noNext'))))),
+          h('button', { className: `xiu-widget${inPanel ? ' returning' : ''}`, type: 'button', 'data-mobile-nav-dragging': '', onPointerDown: startDrag, onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: endDrag, onClick: () => { if (!dragged.current) togglePanel(); dragged.current = false; }, title: `${view.data.character.name} · ${translate(inPanel ? 'backToSession' : 'openPanel')}`, 'aria-label': `${translate(inPanel ? 'backToSession' : 'openPanel')} · ${realm.name} · ${widgetProgress(view.totalTokens)}` },
+            avatar(view.data.character.gender, 24, view.data.character.avatar), h('span', { className: 'xiu-widget-text' }, h('strong', null, realm.name), h('small', null, widgetProgress(view.totalTokens))))),
       );
     }
     function CharacterEditor(props) {
