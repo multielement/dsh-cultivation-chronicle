@@ -21,12 +21,21 @@ window.__ModuleLoader__.load({
       .xiu-name{font-size:20px;font-weight:750;letter-spacing:.06em;overflow-wrap:anywhere}.xiu-person-info{min-width:0;flex:1}
       .xiu-btn{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);font:inherit;font-size:12px;cursor:pointer}
       .xiu-btn.primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);border-color:transparent}.xiu-btn:disabled{opacity:.55;cursor:wait}
-      .xiu-btn:focus-visible,.xiu-avatar:focus-visible,.xiu-realm-trigger:focus-visible,.xiu-widget:focus-visible,.xiu-choice:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:3px}
+      .xiu-btn:focus-visible,.xiu-avatar:focus-visible,.xiu-realm-trigger:focus-visible,.xiu-widget:focus-visible,.xiu-choice:focus-visible,.xiu-stat-select:focus-visible,.xiu-stat-input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:3px}
       .xiu-realm-trigger{display:flex;align-items:center;gap:9px;cursor:pointer;width:fit-content;border:0;background:transparent;color:inherit;font:inherit;border-radius:8px;padding:3px 0;text-align:left}
+      .xiu-realm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.xiu-btn.xiu-stats-trigger{display:inline-flex;align-items:center;gap:5px;padding:5px 2px;border:0;background:transparent;border-radius:6px;font-size:11px;min-height:30px;color:var(--dsw-alias-label-secondary)}.xiu-stats-trigger:hover{color:var(--dsw-alias-brand-primary)}
       .xiu-realm-name{font-size:25px;font-weight:800;letter-spacing:.1em;border-bottom:1px dashed transparent;transition:border-color .15s}.xiu-realm-trigger:hover .xiu-realm-name,.xiu-realm-trigger[aria-expanded=true] .xiu-realm-name{border-bottom-color:var(--dsw-alias-border-l1)}
       .xiu-realm-list{list-style:none;padding:12px 0 0;margin:10px 0 14px;border-top:1px solid var(--dsw-alias-border-l1);display:grid;gap:5px}.xiu-realm-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;border-radius:9px;font-size:12px}.xiu-realm-row.current{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent);color:var(--dsw-alias-brand-primary)}.xiu-realm-row.future{color:var(--dsw-alias-label-secondary)}
       .xiu-progress{height:6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);overflow:hidden;margin:14px 0 10px}.xiu-progress>i{display:block;height:100%;border-radius:inherit;background:var(--dsw-alias-brand-primary);transition:width .3s ease}.xiu-num{font-variant-numeric:tabular-nums}.xiu-progress-label{font-size:13px;font-weight:600}
       .xiu-section-title{font-size:15px;font-weight:700;margin:0}
+      .xiu-modal-backdrop.xiu-stats-backdrop{background:color-mix(in srgb,var(--dsw-alias-label-primary) 14%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+      .xiu-modal.xiu-stats-modal{width:min(740px,100%);max-height:min(820px,calc(100dvh - 32px));display:grid;gap:20px;overflow:auto;overscroll-behavior:contain;color:var(--dsw-alias-label-primary);background:linear-gradient(145deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent),color-mix(in srgb,var(--dsw-alias-bg-layer-2) 76%,transparent));backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));border-radius:24px;padding:24px;box-shadow:0 20px 70px color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent)}
+      .xiu-stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.xiu-stats-heading{display:grid;gap:5px;min-width:0}.xiu-stats-heading .xiu-section-title{font-size:18px;margin:0}.xiu-stats-kicker{font-size:10px;letter-spacing:.12em;color:var(--dsw-alias-brand-primary)}.xiu-stats-modal .xiu-stats-close{display:grid;place-items:center;flex:none;width:34px;min-height:34px;padding:0;border:0;border-radius:50%;background:transparent;font-size:22px;color:var(--dsw-alias-label-secondary)}.xiu-stats-close:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent)}
+      .xiu-stats-summary{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.xiu-stats-metric{display:grid;align-content:start;gap:7px;min-width:0;border-radius:16px;padding:16px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 5%,transparent);border:1px solid var(--dsw-alias-border-l1)}.xiu-stats-metric.primary{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,transparent)}.xiu-stats-metric>span{font-size:11px;color:var(--dsw-alias-label-secondary)}.xiu-stats-total{font-size:clamp(19px,4vw,29px);line-height:1.2;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.xiu-stats-metric.primary .xiu-stats-total{color:var(--dsw-alias-brand-primary)}.xiu-stats-metric small{font-size:10px;color:var(--dsw-alias-label-secondary)}
+      .xiu-stats-controls{display:grid;grid-template-columns:minmax(100px,.7fr) minmax(140px,1fr);gap:10px}.xiu-stat-field{display:grid;gap:7px;min-width:0;color:var(--dsw-alias-label-secondary);font-size:11px}.xiu-stat-select,.xiu-stat-input{box-sizing:border-box;width:100%;min-width:0;min-height:40px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;padding:8px 10px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;color-scheme:inherit}.xiu-stat-select option{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}.xiu-stat-input:disabled{opacity:.45}.xiu-stat-input[aria-invalid=true]{border-color:var(--dsw-alias-state-error-primary)}
+      .xiu-stats-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}.xiu-stat-list{min-width:0;border-top:1px solid var(--dsw-alias-border-l1);padding-top:14px}.xiu-stat-list h3{margin:0 0 6px;font-size:13px;font-weight:700}.xiu-stat-list .xiu-muted{font-size:10px;margin:0 0 10px}.xiu-stat-rows{display:grid;gap:3px;max-height:300px;overflow:auto;overscroll-behavior:contain}.xiu-stat-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;font-size:12px}.xiu-stat-label{min-width:0;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}.xiu-stat-value{flex:none;font-size:12px;font-variant-numeric:tabular-nums}.xiu-stat-empty{padding:8px 0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6}
+      .xiu-model-row{display:grid;gap:7px;padding:10px 1px;border-bottom:1px solid var(--dsw-alias-border-l1)}.xiu-model-row:last-child{border-bottom:0}.xiu-model-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.xiu-model-name{min-width:0;overflow-wrap:anywhere;font-size:12px;font-weight:600}.xiu-model-percent{flex:none;color:var(--dsw-alias-brand-primary);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}.xiu-model-track{height:4px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent)}.xiu-model-fill{display:block;height:100%;border-radius:inherit;background:var(--dsw-alias-brand-primary)}.xiu-model-row.legacy .xiu-model-fill{background:var(--dsw-alias-label-secondary)}.xiu-model-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dsw-alias-label-secondary);font-size:10px;font-variant-numeric:tabular-nums}.xiu-stats-note{font-size:10px;line-height:1.6;color:var(--dsw-alias-label-secondary);margin:0;padding-top:12px;border-top:1px solid var(--dsw-alias-border-l1)}
+
       .xiu-gallery-card{display:flex;flex-direction:column;gap:10px;min-height:0;padding:14px}
       .xiu-gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
       .xiu-gallery-grid{flex:1;min-height:0;display:grid;gap:6px}
@@ -55,12 +64,12 @@ window.__ModuleLoader__.load({
       .xiu-modal-backdrop{position:fixed;inset:0;z-index:1100;background:var(--dsw-alias-bg-base);background:color-mix(in srgb,var(--dsw-alias-bg-base) 70%,transparent);display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;padding:16px;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}.xiu-modal{width:min(380px,100%);min-width:0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l1);border-radius:20px;padding:22px}.xiu-input{width:100%;min-width:0;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:11px 12px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:16px;margin:6px 0 14px}.xiu-choices{display:flex;gap:8px;margin:8px 0 20px}.xiu-choice{flex:1;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;padding:9px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}.xiu-choice[aria-pressed=true]{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-2);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent)}
       .xiu-file{width:100%;min-width:0}.xiu-overlay{-webkit-app-region:no-drag}.xiu-progress-label,.xiu-sub,.xiu-realm-row span{overflow-wrap:anywhere}
       @media(prefers-reduced-motion:reduce){.xiu-progress>i,.xiu-realm-name{transition:none}}
-      @media(pointer:coarse){.xiu-btn,.xiu-choice,.xiu-widget,.xiu-file::file-selector-button{min-height:44px}.xiu-realm-trigger{min-height:44px}.xiu-crop input{min-height:36px}}
+      @media(pointer:coarse){.xiu-btn,.xiu-choice,.xiu-widget,.xiu-file::file-selector-button{min-height:44px}.xiu-btn.xiu-stats-trigger{min-height:44px}.xiu-stats-modal .xiu-stats-close{width:44px;min-height:44px}.xiu-realm-trigger{min-height:44px}.xiu-stat-select,.xiu-stat-input{min-height:44px}.xiu-crop input{min-height:36px}}
       @media(max-width:380px){.xiu-person{flex-wrap:wrap}.xiu-person-info{min-width:100px}.xiu-card{padding:12px}.xiu-panel{padding:12px}.xiu-title{font-size:20px}}
       @media(max-height:540px){.xiu-modal-backdrop{place-items:start center}.xiu-avatar-preview{padding:8px 0}.xiu-avatar-preview .xiu-avatar-image,.xiu-avatar-preview svg{width:80px;height:80px}}
       .xiu-overlay{position:absolute;z-index:80;top:max(var(--dsh-frame-overlay-top,12px),env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));pointer-events:none;max-width:min(148px,calc(100% - 24px))}.xiu-widget{box-sizing:border-box;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer;text-align:left;touch-action:none;user-select:none;max-width:100%;min-height:36px}.xiu-widget-text{min-width:0;display:grid;gap:1px}.xiu-widget-text strong{font-size:11px;line-height:1.2;font-weight:650}.xiu-widget-text small{font-size:9px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);white-space:nowrap}.xiu-widget.returning .xiu-widget-text strong::after{content:' ↩';color:var(--dsw-alias-brand-primary);font-weight:700}
       .xiu-avatar-image{display:block;object-fit:cover;flex-shrink:0;border-radius:50%;background:var(--dsw-alias-bg-layer-2)}.xiu-avatar-preview{display:grid;justify-items:center;gap:12px;padding:20px 0 12px}.xiu-avatar-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}.xiu-file{max-width:100%;font:inherit;font-size:12px}.xiu-file::file-selector-button{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:9px 12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);font:inherit;cursor:pointer;margin-right:10px}.xiu-crop{display:grid;gap:6px;margin:12px 0}.xiu-crop input{width:100%;accent-color:var(--dsw-alias-brand-primary)}.xiu-avatar-status{min-height:20px;margin:8px 0 12px;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary)}.xiu-avatar-status.error{color:var(--dsw-alias-state-error-primary)}
-      @media(max-width:520px){.xiu-card{padding:16px}.xiu-person{gap:12px}.xiu-top{gap:8px}.xiu-realm-name{font-size:23px}.xiu-person .xiu-btn{margin-left:auto}.xiu-realm-row{padding:8px 4px}.xiu-realm-row span:last-child{text-align:right}.xiu-modal{padding:18px}}
+      @media(max-width:520px){.xiu-card{padding:16px}.xiu-person{gap:12px}.xiu-top{gap:8px}.xiu-realm-name{font-size:23px}.xiu-person .xiu-btn{margin-left:auto}.xiu-realm-row{padding:8px 4px}.xiu-realm-row span:last-child{text-align:right}.xiu-stats-grid{grid-template-columns:minmax(0,1fr)}.xiu-stats-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xiu-modal{padding:18px}.xiu-modal.xiu-stats-modal{padding:18px;gap:16px;border-radius:20px}.xiu-stats-metric{padding:12px}.xiu-stats-summary{gap:8px}.xiu-stats-grid{gap:16px}}
     `;
     const ZH = {
       panel: '修仙历世', title: '修仙历世', tagline: '从此刻起，字句皆为修行。', progress: '当前境界进度', currentRealm: '当前境界', completedRealm: '已历',
@@ -69,7 +78,7 @@ window.__ModuleLoader__.load({
       close: '关闭', openPanel: '打开修仙历世', backToSession: '返回当前会话', saving: '正在同步存档', appearanceNote: '默认头像按性别随机显示，也可上传自己的图片。保存后生效。', uploadAvatar: '上传头像',
       resetAvatar: '恢复随机头像', avatarHint: 'PNG、JPG、WebP，最大 8 MB；图片在本机裁剪压缩。', avatarCrop: '调整取景位置', avatarProcessing: '正在处理头像…', avatarReady: '自定义头像已就绪，保存后应用。', avatarTypeError: '请选择 PNG、JPG 或 WebP 图片。',
       avatarSizeError: '图片超过 8 MB，请换一张较小的图片。', avatarReadError: '图片读取失败，请换一张图片。', avatarDimensionsError: '图片像素过大，请使用不超过 4000 万像素的图片。', avatarSaveError: '存档未保存：本机空间或存储权限不足。头像草稿已保留，请重试保存。',
-      gallery: '修行图录', galleryHint: '原图直传，不压缩不缩放，最多 12 张；图片存在本机，长按或点击查看大图。', galleryEmpty: '还没有图片，点这里添加。', galleryClear: '清空图录', galleryRemove: '删除这张图片', galleryLimit: '图录最多 12 张图片。', galleryProcessing: '正在读取图片…', galleryTypeError: '请选择 PNG、JPG、WebP、GIF、BMP 或 AVIF 图片。', gallerySizeError: '单张图片不能超过 24 MB。', galleryReadError: '图片读取失败，请换一张。', galleryStoreError: '本机存储写入失败，图片未能保存。', realmDetails: '查看境界详情', viewImage: '查看大图', zoomIn: '放大', zoomOut: '缩小', zoomReset: '复位缩放', prevImage: '上一张', nextImage: '下一张', viewerHint: '滚轮或双指缩放，拖动可平移，左右滑动切换图片。', toNext: '距', thisRealm: '本境', remaining: '还差',
+      gallery: '修行图录', galleryHint: '原图直传，不压缩不缩放，最多 12 张；图片存在本机，长按或点击查看大图。', galleryEmpty: '还没有图片，点这里添加。', galleryClear: '清空图录', galleryRemove: '删除这张图片', galleryLimit: '图录最多 12 张图片。', galleryProcessing: '正在读取图片…', galleryTypeError: '请选择 PNG、JPG、WebP、GIF、BMP 或 AVIF 图片。', gallerySizeError: '单张图片不能超过 24 MB。', galleryReadError: '图片读取失败，请换一张。', galleryStoreError: '本机存储写入失败，图片未能保存。', realmDetails: '查看境界详情', viewImage: '查看大图', zoomIn: '放大', zoomOut: '缩小', zoomReset: '复位缩放', prevImage: '上一张', nextImage: '下一张', viewerHint: '滚轮或双指缩放，拖动可平移，左右滑动切换图片。', toNext: '距', thisRealm: '本境', remaining: '还差', tokenStats: 'Token 用量统计', statsPeriod: '统计周期', periodAll: '全部', invalidQueryDate: '请输入有效的查询日期。', periodDay: '按日', periodMonth: '按月', periodYear: '按年', queryDate: '查询日期', totalUsed: '总用量', modelUsage: '模型用量', dailyUsage: '每日用量', noUsageRecords: '所选周期暂无统计记录。', usageSinceUpdate: '历史修为保留在累计总量；按日期和模型只统计本功能启用后记录的新增长量，不回填旧档。', unknownModel: '未知模型', tokenStatsShort: '用量', lifetimeUsage: '全部累计用量', periodUsage: '所选周期用量', datedUsageTotal: '已按日期记录', modelShare: '模型累计占比', modelShareHint: '占全部累计用量的比例，不随查询日期改变。', legacyUsage: '历史未归类用量', legacyUsageHint: '旧存档缺少模型信息，单独计入累计总量。', datedUsageHint: '仅统计已按日期记录的用量；旧存档保留在累计总量，不回填日期。', periodModelUsage: '本期', statsLoading: '正在读取存档与用量统计…', statsProfileError: '云端存档读取或同步失败，当前显示本机数据。', statsCacheError: '本机缓存不可用，部分统计更新可能无法保存。',
     };
     const EN = {
       panel: 'Cultivation chronicle', title: 'Cultivation chronicle', tagline: 'Every new word begins another step.', progress: 'Current realm progress', currentRealm: 'Current realm', completedRealm: 'Passed',
@@ -78,13 +87,15 @@ window.__ModuleLoader__.load({
       close: 'Close', openPanel: 'Open cultivation chronicle', backToSession: 'Back to current chat', saving: 'Syncing your save', appearanceNote: 'Default portraits are random within your selected gender. Upload your own image and save to apply it.', uploadAvatar: 'Upload avatar',
       resetAvatar: 'Restore random avatar', avatarHint: 'PNG, JPG or WebP, up to 8 MB. Cropping and compression happen locally.', avatarCrop: 'Adjust crop position', avatarProcessing: 'Processing avatar…', avatarReady: 'Your custom avatar is ready. Save to apply it.', avatarTypeError: 'Choose a PNG, JPG or WebP image.',
       avatarSizeError: 'The image exceeds 8 MB. Choose a smaller image.', avatarReadError: 'The image could not be read. Choose another image.', avatarDimensionsError: 'Use an image with no more than 40 million pixels.', avatarSaveError: 'Save failed: local storage is full or unavailable. Your draft is kept; retry saving.',
-      gallery: 'Gallery', galleryHint: 'Uploaded untouched: no compression, no downscaling, up to 12 images. Files stay on this device; tap a tile for the full-size viewer.', galleryEmpty: 'No images yet. Tap here to add one.', galleryClear: 'Clear gallery', galleryRemove: 'Remove this image', galleryLimit: 'The gallery holds at most 12 images.', galleryProcessing: 'Reading images…', galleryTypeError: 'Choose a PNG, JPG, WebP, GIF, BMP or AVIF image.', gallerySizeError: 'A single image cannot exceed 24 MB.', galleryReadError: 'That image could not be read. Choose another.', galleryStoreError: 'Local storage rejected the image; it was not saved.', realmDetails: 'View realm details', viewImage: 'View full size', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset zoom', prevImage: 'Previous image', nextImage: 'Next image', viewerHint: 'Pinch or scroll to zoom, drag to pan, swipe left or right to switch images.', toNext: 'next', thisRealm: 'This realm', remaining: 'Remaining',
+      gallery: 'Gallery', galleryHint: 'Uploaded untouched: no compression, no downscaling, up to 12 images. Files stay on this device; tap a tile for the full-size viewer.', galleryEmpty: 'No images yet. Tap here to add one.', galleryClear: 'Clear gallery', galleryRemove: 'Remove this image', galleryLimit: 'The gallery holds at most 12 images.', galleryProcessing: 'Reading images…', galleryTypeError: 'Choose a PNG, JPG, WebP, GIF, BMP or AVIF image.', gallerySizeError: 'A single image cannot exceed 24 MB.', galleryReadError: 'That image could not be read. Choose another.', galleryStoreError: 'Local storage rejected the image; it was not saved.', realmDetails: 'View realm details', viewImage: 'View full size', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset zoom', prevImage: 'Previous image', nextImage: 'Next image', viewerHint: 'Pinch or scroll to zoom, drag to pan, swipe left or right to switch images.', toNext: 'next', thisRealm: 'This realm', remaining: 'Remaining', tokenStats: 'Token usage', statsPeriod: 'Period', periodAll: 'All time', invalidQueryDate: 'Enter a valid query date.', periodDay: 'Day', periodMonth: 'Month', periodYear: 'Year', queryDate: 'Date', totalUsed: 'Total used', modelUsage: 'Usage by model', dailyUsage: 'Daily usage', noUsageRecords: 'No usage was recorded for this period.', usageSinceUpdate: 'Lifetime cultivation keeps older totals; dated and model-level usage includes only new increments observed after this feature was enabled, with no backfill.', unknownModel: 'Unknown model', tokenStatsShort: 'Usage', lifetimeUsage: 'All-time total', periodUsage: 'Selected period', datedUsageTotal: 'Recorded with dates', modelShare: 'All-time model shares', modelShareHint: 'Share of the all-time total, independent of the date filter.', legacyUsage: 'Unattributed historical usage', legacyUsageHint: 'Older saves lack model details; this usage remains part of the all-time total.', datedUsageHint: 'Only usage recorded with dates; older saves remain in the lifetime total and are not backfilled.', periodModelUsage: 'This period', statsLoading: 'Loading save and token statistics…', statsProfileError: 'Cloud save could not be read or synced; showing local data.', statsCacheError: 'Local cache is unavailable; some statistics updates may not be saved.',
     };
     let pluginCtx;
     let translate = key => ZH[key] || key;
     const subscribers = new Set();
     const baselines = new Map();
     const knownSessionIds = new Set();
+    const attributionFloors = new Map();
+    const attributedSnapshots = new Map();
     let catalogStarted = false;
     let gameData = makeDefaultData();
     let ready = false;
@@ -242,7 +253,7 @@ window.__ModuleLoader__.load({
       } finally { canvas.width = canvas.height = 0; }
     }
     function makeDefaultData() {
-      return { version: 4, character: { name: '青竹', gender: 'male', avatar: '', gallery: [], updatedAt: 0 }, legacyEarnedBySession: {}, usageRangesBySession: {}, usageFloorBySession: {}, earnedBySession: {} };
+      return { version: 5, character: { name: '青竹', gender: 'male', avatar: '', gallery: [], updatedAt: 0 }, legacyEarnedBySession: {}, usageRangesBySession: {}, usageFloorBySession: {}, usageLedgerBySession: {}, earnedBySession: {} };
     }
     function normalizeUsage(value) {
       if (!value || typeof value !== 'object' || !['uncachedInputTokens', 'outputTokens', 'cacheReadTokens', 'cacheWriteTokens'].some(key => typeof value[key] === 'number' && Number.isFinite(value[key]) && value[key] >= 0)) return null;
@@ -262,28 +273,105 @@ window.__ModuleLoader__.load({
       }
       return result;
     }
+    function normalizeDateKey(value) {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+      const [year, month, day] = value.split('-').map(Number);
+      const leap = year % 400 === 0 || year % 4 === 0 && year % 100 !== 0;
+      const monthDays = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= monthDays[month - 1] ? value : '';
+    }
+    function localDateKey(time = Date.now()) {
+      const date = new Date(time);
+      if (!Number.isFinite(date.getTime())) return '1970-01-01';
+      return `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
+    function normalizeModelPart(value) { return typeof value === 'string' && value.trim() ? value.trim().slice(0, 160) : 'unknown'; }
+    function normalizeModel(value) {
+      const hasLastUsed = value && typeof value === 'object' && Object.prototype.hasOwnProperty.call(value, 'lastUsed');
+      const selection = hasLastUsed ? value.lastUsed : value;
+      return { provider: normalizeModelPart(selection && selection.provider), model: normalizeModelPart(selection && selection.model) };
+    }
+    function normalizeUsageEntry(value) {
+      if (!value || typeof value !== 'object') return null;
+      const from = safeInt(value.from), to = safeInt(value.to), date = normalizeDateKey(value.date);
+      if (to <= from || !date) return null;
+      const model = normalizeModel(value), sourceSeq = safeInt(value.sourceSeq);
+      const requestKey = typeof value.requestKey === 'string' && value.requestKey.length <= 128 ? value.requestKey : '';
+      return { from, to, date, provider: model.provider, model: model.model, observedAt: safeInt(value.observedAt), ...(sourceSeq ? { sourceSeq } : {}), ...(requestKey ? { requestKey } : {}) };
+    }
+    function compareText(left, right) { return left < right ? -1 : left > right ? 1 : 0; }
+    function normalizeUsageEntries(entries) {
+      // Exact request samples outrank cumulative guesses; keep partial intervals from every client.
+      const candidates = (Array.isArray(entries) ? entries : []).map(normalizeUsageEntry).filter(Boolean).sort((a, b) => Number(!a.requestKey) - Number(!b.requestKey) || (b.sourceSeq || 0) - (a.sourceSeq || 0) || Number(a.model === 'unknown') - Number(b.model === 'unknown') || a.observedAt - b.observedAt || compareText(a.date, b.date) || compareText(a.provider, b.provider) || compareText(a.model, b.model) || a.from - b.from || a.to - b.to);
+      const covered = [], result = [];
+      for (const entry of candidates) {
+        let cursor = entry.from;
+        for (const [from, to] of covered) {
+          if (to <= cursor) continue;
+          if (from >= entry.to) break;
+          if (from > cursor) result.push({ ...entry, from: cursor, to: Math.min(from, entry.to) });
+          cursor = Math.max(cursor, to);
+          if (cursor >= entry.to) break;
+        }
+        if (cursor < entry.to) result.push({ ...entry, from: cursor, to: entry.to });
+        covered.push([entry.from, entry.to]);
+        const merged = normalizeRanges(covered);
+        covered.splice(0, covered.length, ...merged);
+      }
+      result.sort((a, b) => a.from - b.from || a.to - b.to || compareText(a.date, b.date) || compareText(a.provider, b.provider) || compareText(a.model, b.model));
+      const compact = [];
+      for (const entry of result) {
+        const last = compact[compact.length - 1];
+        if (last && !last.requestKey && !entry.requestKey && last.to === entry.from && last.date === entry.date && last.provider === entry.provider && last.model === entry.model && last.observedAt === entry.observedAt) last.to = entry.to;
+        else compact.push(entry);
+      }
+      return compact;
+    }
+    function uncoveredRanges(from, to, ranges) {
+      const result = [];
+      let cursor = from;
+      for (const [coveredFrom, coveredTo] of normalizeRanges(ranges)) {
+        if (coveredTo <= cursor) continue;
+        if (coveredFrom >= to) break;
+        if (coveredFrom > cursor) result.push([cursor, Math.min(coveredFrom, to)]);
+        cursor = Math.max(cursor, coveredTo);
+        if (cursor >= to) break;
+      }
+      if (cursor < to) result.push([cursor, to]);
+      return result;
+    }
+    function normalizeUsageLedger(value) {
+      const result = Object.create(null);
+      if (!value || typeof value !== 'object') return result;
+      for (const [id, entries] of Object.entries(value)) if (id) {
+        const normalized = normalizeUsageEntries(entries);
+        if (normalized.length) result[id] = normalized;
+      }
+      return result;
+    }
     function normalizeData(value) {
       const fallback = makeDefaultData();
       if (!value || typeof value !== 'object') return fallback;
       const character = value.character && typeof value.character === 'object' ? value.character : fallback.character;
       const legacyEarnedBySession = Object.create(null), usageRangesBySession = Object.create(null), usageFloorBySession = Object.create(null), earnedBySession = Object.create(null);
       const rawLegacy = value.version >= 4 ? value.legacyEarnedBySession : value.earnedBySession;
-      if ((value.version === 3 || value.version === 4) && rawLegacy && typeof rawLegacy === 'object') {
+      if (value.version >= 3 && rawLegacy && typeof rawLegacy === 'object') {
         for (const [id, amount] of Object.entries(rawLegacy)) if (id && safeInt(amount)) legacyEarnedBySession[id] = safeInt(amount);
       }
       const rawFloor = value.version >= 4 ? value.usageFloorBySession : value.creditedUsageBySession;
-      if ((value.version === 3 || value.version === 4) && rawFloor && typeof rawFloor === 'object') for (const [id, amount] of Object.entries(rawFloor)) if (id) usageFloorBySession[id] = safeInt(amount);
-      if (value.version === 4 && value.usageRangesBySession && typeof value.usageRangesBySession === 'object') {
+      if (value.version >= 3 && rawFloor && typeof rawFloor === 'object') for (const [id, amount] of Object.entries(rawFloor)) if (id) usageFloorBySession[id] = safeInt(amount);
+      if (value.version >= 4 && value.usageRangesBySession && typeof value.usageRangesBySession === 'object') {
         for (const [id, ranges] of Object.entries(value.usageRangesBySession)) if (id) {
           const floor = usageFloorBySession[id] || 0;
           usageRangesBySession[id] = normalizeRanges(ranges).map(([from, to]) => [Math.max(from, floor), to]).filter(([from, to]) => to > from);
         }
       }
+      const usageLedgerBySession = value.version >= 5 ? normalizeUsageLedger(value.usageLedgerBySession) : Object.create(null);
       for (const id of new Set([...Object.keys(legacyEarnedBySession), ...Object.keys(usageRangesBySession)])) {
         const amount = addSafe(legacyEarnedBySession[id] || 0, intervalLength(usageRangesBySession[id]));
         if (amount) earnedBySession[id] = amount;
       }
-      return { version: 4, character: { name: typeof character.name === 'string' && character.name.trim() ? character.name.trim().slice(0, 32) : '青竹', gender: character.gender === 'female' ? 'female' : 'male', avatar: normalizeAvatar(character.avatar), gallery: normalizeGallery(character.gallery), updatedAt: safeInt(character.updatedAt) }, legacyEarnedBySession, usageRangesBySession, usageFloorBySession, earnedBySession };
+      return { version: 5, character: { name: typeof character.name === 'string' && character.name.trim() ? character.name.trim().slice(0, 32) : '青竹', gender: character.gender === 'female' ? 'female' : 'male', avatar: normalizeAvatar(character.avatar), gallery: normalizeGallery(character.gallery), updatedAt: safeInt(character.updatedAt) }, legacyEarnedBySession, usageRangesBySession, usageFloorBySession, usageLedgerBySession, earnedBySession };
     }
     function mergeData(remote, local) {
       const left = normalizeData(remote), right = normalizeData(local);
@@ -296,13 +384,18 @@ window.__ModuleLoader__.load({
         const floor = usageFloorBySession[id] || 0;
         usageRangesBySession[id] = normalizeRanges([...(left.usageRangesBySession[id] || []), ...(right.usageRangesBySession[id] || [])]).map(([from, to]) => [Math.max(from, floor), to]).filter(([from, to]) => to > from);
       }
+      const usageLedgerBySession = Object.create(null);
+      for (const id of new Set([...Object.keys(left.usageLedgerBySession), ...Object.keys(right.usageLedgerBySession)])) {
+        const entries = normalizeUsageEntries([...(left.usageLedgerBySession[id] || []), ...(right.usageLedgerBySession[id] || [])]);
+        if (entries.length) usageLedgerBySession[id] = entries;
+      }
       const earnedBySession = Object.create(null);
       for (const id of new Set([...Object.keys(legacyEarnedBySession), ...Object.keys(usageRangesBySession)])) {
         const amount = addSafe(legacyEarnedBySession[id] || 0, intervalLength(usageRangesBySession[id]));
         if (amount) earnedBySession[id] = amount;
       }
       const character = local && local.character && (right.character.updatedAt >= left.character.updatedAt) ? right.character : left.character;
-      return { version: 4, character, legacyEarnedBySession, usageRangesBySession, usageFloorBySession, earnedBySession };
+      return { version: 5, character, legacyEarnedBySession, usageRangesBySession, usageFloorBySession, usageLedgerBySession, earnedBySession };
     }
     function makeSnapshot() { return { data: gameData, totalTokens: totalEarned(gameData), ready, profileError, cacheError }; }
     function publish() { snapshot = makeSnapshot(); for (const listener of [...subscribers]) listener(); }
@@ -311,7 +404,7 @@ window.__ModuleLoader__.load({
     function readSharedCache() {
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && (cached.version === 3 || cached.version === 4)) gameData = mergeData(cached, gameData);
+        if (cached && (cached.version === 3 || cached.version === 4 || cached.version === 5)) gameData = mergeData(cached, gameData);
       } catch (_error) {}
     }
     function updateCache() {
@@ -449,13 +542,27 @@ window.__ModuleLoader__.load({
         if (disposed) return;
         readSharedCache();
         const next = clone(gameData);
-        for (const [id, range] of increments) {
-          const from = safeInt(range.from), to = safeInt(range.to);
-          if (!id || to <= from) continue;
-          const floor = next.usageFloorBySession[id] || 0;
-          const ranges = normalizeRanges([...(next.usageRangesBySession[id] || []), [Math.max(from, floor), to]]);
-          next.usageRangesBySession[id] = ranges;
-          next.earnedBySession[id] = addSafe(next.legacyEarnedBySession[id] || 0, intervalLength(ranges));
+        for (const [id, incoming] of increments) {
+          if (!id) continue;
+          const rangesToAdd = Array.isArray(incoming) ? incoming : [incoming];
+          for (const range of rangesToAdd) {
+            const rawFrom = safeInt(range && range.from), to = safeInt(range && range.to);
+            if (to <= rawFrom) continue;
+            const floor = next.usageFloorBySession[id] || 0;
+            const from = Math.max(rawFrom, floor);
+            if (to <= from) continue;
+            const existing = normalizeRanges(next.usageRangesBySession[id] || []);
+            const model = normalizeModel(range);
+            const observedAt = safeInt(range.observedAt) || Date.now();
+            const date = normalizeDateKey(range.date) || localDateKey(observedAt);
+            const ledgerBefore = JSON.stringify(next.usageLedgerBySession[id] || []);
+            const evidence = { ...(safeInt(range.sourceSeq) ? { sourceSeq: safeInt(range.sourceSeq) } : {}), ...(range.requestKey ? { requestKey: range.requestKey } : {}) };
+            const ledger = normalizeUsageEntries([...(next.usageLedgerBySession[id] || []), { from, to, date, provider: model.provider, model: model.model, observedAt, ...evidence }]);
+            if (JSON.stringify(ledger) !== ledgerBefore) next.usageLedgerBySession[id] = ledger;
+            const ranges = normalizeRanges([...existing, [from, to]]);
+            next.usageRangesBySession[id] = ranges;
+            next.earnedBySession[id] = addSafe(next.legacyEarnedBySession[id] || 0, intervalLength(ranges));
+          }
         }
         gameData = normalizeData(next);
         queuePersist(); publish();
@@ -465,13 +572,35 @@ window.__ModuleLoader__.load({
       creditQueue = creditQueue.then(() => locks.request(`${CACHE_KEY}.credit`, commit)).catch(() => { commit(); });
       return creditQueue;
     }
-    function recordUsageRange(sessionId, from, to) {
+    function recordUsageRange(sessionId, from, to, modelSelection) {
+      const model = normalizeModel(modelSelection), observedAt = Date.now();
+      const entry = { from, to, date: localDateKey(observedAt), provider: model.provider, model: model.model, observedAt };
       if (!ready) {
-        const previous = pendingTokens.get(sessionId);
-        pendingTokens.set(sessionId, { from: previous ? Math.min(previous.from, from) : from, to: Math.max(previous && previous.to || 0, to) });
-      } else void creditTokens(new Map([[sessionId, { from, to }]]));
+        const previous = pendingTokens.get(sessionId) || [];
+        pendingTokens.set(sessionId, normalizeUsageEntries([...previous, entry]));
+      } else void creditTokens(new Map([[sessionId, [entry]]]));
     }
-    function observeUsage(sessionId, value) {
+    function observeAttributedUsage(sessionId, value) {
+      if (!value || value.version !== 1 || !Number.isSafeInteger(value.total) || value.total < 0 || !Array.isArray(value.segments) || value.segments.length > 256) return false;
+      if (attributedSnapshots.get(sessionId) === value) return true;
+      observeUsage(sessionId, { uncachedInputTokens: value.total, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 }, null);
+      attributedSnapshots.set(sessionId, value);
+      const floor = attributionFloors.get(sessionId) ?? value.total;
+      const entries = [];
+      for (const segment of value.segments) {
+        if (!segment || !Number.isSafeInteger(segment.from) || !Number.isSafeInteger(segment.to) || segment.from < 0 || segment.to <= segment.from || segment.to > value.total || !Number.isSafeInteger(segment.seq) || segment.seq < 0 || !Number.isSafeInteger(segment.observedAt) || segment.observedAt <= 0) continue;
+        const from = Math.max(floor, segment.from), to = segment.to;
+        if (to <= from) continue;
+        const model = normalizeModel(segment);
+        entries.push({ from, to, ...model, date: localDateKey(segment.observedAt), observedAt: segment.observedAt, sourceSeq: segment.seq, requestKey: String(segment.requestKey || `seq:${segment.seq}`).slice(0, 128) });
+      }
+      if (entries.length) {
+        if (!ready) pendingTokens.set(sessionId, normalizeUsageEntries([...(pendingTokens.get(sessionId) || []), ...entries]));
+        else void creditTokens(new Map([[sessionId, entries]]));
+      }
+      return true;
+    }
+    function observeUsage(sessionId, value, modelSelection) {
       if (disposed || typeof sessionId !== 'string' || !sessionId) return;
       const usage = normalizeUsage(value);
       if (!usage) return;
@@ -480,14 +609,16 @@ window.__ModuleLoader__.load({
         const isLiveNewSession = catalogStarted && !knownSessionIds.has(sessionId);
         knownSessionIds.add(sessionId);
         baselines.set(sessionId, total);
-        if (isLiveNewSession && total > 0) recordUsageRange(sessionId, 0, total);
+        attributionFloors.set(sessionId, isLiveNewSession ? 0 : total);
+        if (isLiveNewSession && total > 0) recordUsageRange(sessionId, 0, total, modelSelection);
         return;
       }
       const previous = baselines.get(sessionId);
+      if (!attributionFloors.has(sessionId)) attributionFloors.set(sessionId, previous);
       // A stale snapshot or corrected projection must not make the same tokens count twice.
       if (total <= previous) return;
       baselines.set(sessionId, total);
-      recordUsageRange(sessionId, previous, total);
+      recordUsageRange(sessionId, previous, total, modelSelection);
     }
     function applySessionList(list) {
       if (!list || disposed) return;
@@ -502,14 +633,54 @@ window.__ModuleLoader__.load({
         }
         const projected = projection && projection.values && projection.values.tokenUsage;
         const hinted = summary && summary.projectionValues && summary.projectionValues.tokenUsage;
+        // Exact request attribution owns the model/date ledger; cumulative usage stays the fallback total.
+        const attributed = projection && projection.values && projection.values.cultivationUsage || summary && summary.projectionValues && summary.projectionValues.cultivationUsage;
+        if (attributed && observeAttributedUsage(id, attributed)) continue;
+        const modelSelection = projection && projection.values && projection.values.modelSelection || summary && summary.projectionValues && summary.projectionValues.modelSelection;
         const value = normalizeUsage(projected) || normalizeUsage(hinted);
-        if (value) observeUsage(id, value);
+        if (value) observeUsage(id, value, modelSelection);
         else if (summary && summary.blank === true && !baselines.has(id)) baselines.set(id, 0);
       }
       if (list.phase === 'ready') catalogStarted = true;
     }
     function formatNumber(value) { return new Intl.NumberFormat('zh-CN').format(safeInt(value)); }
     function compactNumber(value) { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(safeInt(value)); }
+    function aggregateUsage(data, period, selectedDate) {
+      const date = normalizeDateKey(selectedDate) || localDateKey();
+      const unit = ['all', 'day', 'month', 'year'].includes(period) ? period : 'day';
+      const prefix = unit === 'year' ? date.slice(0, 4) : unit === 'month' ? date.slice(0, 7) : date;
+      const byModel = new Map(), byDay = new Map();
+      let total = 0;
+      for (const entries of Object.values(data.usageLedgerBySession || {})) for (const entry of entries || []) {
+        if (unit !== 'all' && (unit === 'day' ? entry.date !== prefix : !entry.date.startsWith(prefix))) continue;
+        const amount = Math.max(0, safeInt(entry.to) - safeInt(entry.from));
+        if (!amount) continue;
+        total = addSafe(total, amount);
+        const key = `${entry.provider}\u0000${entry.model}`;
+        const model = byModel.get(key) || { key, provider: entry.provider, model: entry.model, tokens: 0 };
+        model.tokens = addSafe(model.tokens, amount); byModel.set(key, model);
+        byDay.set(entry.date, addSafe(byDay.get(entry.date) || 0, amount));
+      }
+      const models = [...byModel.values()].sort((a, b) => b.tokens - a.tokens || compareText(a.provider, b.provider) || compareText(a.model, b.model));
+      const days = [...byDay].map(([day, tokens]) => ({ day, tokens })).sort((a, b) => compareText(b.day, a.day));
+      return { total, models, days, period: unit, date, prefix };
+    }
+    function usageOverview(data) {
+      const all = aggregateUsage(data, 'all', localDateKey());
+      const total = Math.max(totalEarned(data), all.total);
+      const models = all.models.map(item => ({ ...item, legacy: false }));
+      const unassigned = total - all.total;
+      if (unassigned > 0) models.push({ key: 'legacy-unassigned', provider: '', model: '', tokens: unassigned, legacy: true });
+      models.sort((a, b) => b.tokens - a.tokens || compareText(a.key, b.key));
+      return { total, recorded: all.total, models: models.map(item => ({ ...item, percentage: total ? item.tokens / total * 100 : 0 })) };
+    }
+    function formatUsagePercent(value) {
+      const percentage = Math.min(100, Math.max(0, Number(value) || 0));
+      return percentage > 0 && percentage < .1 ? '<0.1%' : `${percentage.toFixed(1)}%`;
+    }
+    function queryDateKey(value, unit) {
+      return normalizeDateKey(unit === 'year' && /^\d{4}$/.test(value) ? `${value}-01-01` : unit === 'month' && /^\d{4}-\d{2}$/.test(value) ? `${value}-01` : unit === 'day' ? value : '');
+    }
     // Both clients read the same interval: what this realm has earned against what it needs.
     // The absolute gate is shown separately so a 900M span is never mistaken for lifetime total.
     function progressText(total) {
@@ -615,10 +786,8 @@ window.__ModuleLoader__.load({
       try { pluginCtx.layout.selectPanel(null); } catch (_error) { selectPanel(); }
     }
     function SessionTracker(props) {
-      const usage = props.useProjection('tokenUsage');
-      const normalized = normalizeUsage(usage);
-      // Baseline at the first rendered projection; do not wait for hydration or replay history.
-      React.useEffect(() => { if (normalized) observeUsage(props.sessionId, normalized); }, [props.sessionId, normalized && normalized.uncachedInputTokens, normalized && normalized.outputTokens, normalized && normalized.cacheReadTokens, normalized && normalized.cacheWriteTokens]);
+      const usage = props.useProjection('cultivationUsage');
+      React.useEffect(() => { if (usage) observeAttributedUsage(props.sessionId, usage); }, [props.sessionId, usage]);
       const view = useGame();
       return h('button', { className: 'xiu-btn', type: 'button', title: translate('openPanel'), onClick: togglePanel, style: { padding: '4px 8px', fontSize: 11 } }, realmFor(view.totalTokens).name);
     }
@@ -803,8 +972,10 @@ window.__ModuleLoader__.load({
     function RealmDetails(props) {
       const current = realmFor(props.total), [open, setOpen] = React.useState(false);
       return h('div', { className: 'xiu-realms' },
-        h('button', { type: 'button', className: 'xiu-realm-trigger', 'aria-expanded': open, 'aria-controls': 'xiu-realm-list', title: translate('realmDetails'), onClick: () => setOpen(value => !value) },
-          h('span', { className: 'xiu-realm-name' }, current.name)),
+        h('div', { className: 'xiu-realm-head' },
+          h('button', { type: 'button', className: 'xiu-realm-trigger', 'aria-expanded': open, 'aria-controls': 'xiu-realm-list', title: translate('realmDetails'), onClick: () => setOpen(value => !value) },
+            h('span', { className: 'xiu-realm-name' }, current.name)),
+          h('button', { type: 'button', className: 'xiu-btn xiu-stats-trigger', onClick: props.onOpenStats, 'aria-haspopup': 'dialog', 'aria-controls': 'xiu-token-stats-dialog', 'aria-label': translate('tokenStats'), title: translate('tokenStats') }, translate('tokenStatsShort'))),
         open ? h('ol', { id: 'xiu-realm-list', className: 'xiu-realm-list' }, ...REALMS.map((name, index) => h('li', { key: name, className: `xiu-realm-row ${index === current.index ? 'current' : index > current.index ? 'future' : ''}`, 'aria-current': index === current.index ? 'step' : undefined },
           h('span', null, `${index < current.index ? '✓' : String(index + 1).padStart(2, '0')} · ${name}`),
           h('span', null, index === current.index ? translate('currentRealm') : (index < current.index ? translate('completedRealm') : `${translate('realmEntry')} ${formatNumber(cumulativeGate(index))} ${translate('tokenUnit')}`))))) : null,
@@ -903,8 +1074,83 @@ window.__ModuleLoader__.load({
           h('p', { className: 'xiu-sub', style: { position: 'absolute', bottom: 6, left: 0, right: 0, textAlign: 'center', margin: 0, pointerEvents: 'none' } }, translate('viewerHint'))),
       );
     }
+    function UsageStatistics(props) {
+      const view = useGame();
+      const [period, setPeriod] = React.useState('day');
+      const [selectedDate, setSelectedDate] = React.useState(() => localDateKey());
+      const [dateDraft, setDateDraft] = React.useState(() => localDateKey());
+      const modalRef = React.useRef(null), closeRef = React.useRef(null), closeHandler = React.useRef(props.onClose);
+      closeHandler.current = props.onClose;
+      React.useEffect(() => {
+        if (!props.open) return undefined;
+        const previous = document.activeElement;
+        function keyDown(event) {
+          if (event.key === 'Escape') { event.preventDefault(); closeHandler.current?.(); return; }
+          if (event.key !== 'Tab') return;
+          const controls = [...(modalRef.current?.querySelectorAll('button:not([disabled]), select:not([disabled]), input:not([disabled])') || [])];
+          const first = controls[0], last = controls[controls.length - 1];
+          if (!first) return;
+          if (event.shiftKey && (document.activeElement === first || !modalRef.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && (document.activeElement === last || !modalRef.current?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+        }
+        window.addEventListener('keydown', keyDown);
+        closeRef.current?.focus?.();
+        return () => { window.removeEventListener('keydown', keyDown); previous?.focus?.(); };
+      }, [props.open]);
+      if (!props.open) return null;
+      const stats = aggregateUsage(view.data, period, selectedDate);
+      const overview = usageOverview(view.data);
+      const periodModels = new Map(stats.models.map(item => [item.key, item.tokens]));
+      const inputType = period === 'year' ? 'number' : period === 'month' ? 'month' : 'date';
+      const periodMetricLabel = period === 'all' ? translate('datedUsageTotal') : translate('periodUsage');
+      const periodMetricHint = period === 'all' ? translate('datedUsageHint') : translate('tokenUnit');
+      const invalidDate = period !== 'all' && !queryDateKey(dateDraft, period);
+      function changePeriod(value) {
+        setPeriod(value);
+        setDateDraft(value === 'year' ? selectedDate.slice(0, 4) : value === 'month' ? selectedDate.slice(0, 7) : selectedDate);
+      }
+      function changeDate(value) {
+        setDateDraft(value);
+        const date = queryDateKey(value, period);
+        if (date) setSelectedDate(date);
+      }
+      function modelLabel(entry) {
+        if (entry.legacy) return translate('legacyUsage');
+        if (entry.model === 'unknown') return translate('unknownModel');
+        return entry.model;
+      }
+      function modelRows() {
+        return h('div', { className: 'xiu-stat-rows' }, ...overview.models.map(item => h('div', { className: `xiu-model-row${item.legacy ? ' legacy' : ''}`, key: item.key },
+          h('div', { className: 'xiu-model-top' }, h('span', { className: 'xiu-model-name' }, modelLabel(item)), h('strong', { className: 'xiu-model-percent' }, formatUsagePercent(item.percentage))),
+          h('div', { className: 'xiu-model-track', 'aria-hidden': true }, h('i', { className: 'xiu-model-fill', style: { width: `${item.percentage}%` } })),
+          h('div', { className: 'xiu-model-meta' }, h('span', null, `${formatNumber(item.tokens)} ${translate('tokenUnit')}`), item.provider ? h('span', null, item.provider === 'unknown' ? translate('unknownModel') : item.provider) : null),
+          item.legacy ? h('div', { className: 'xiu-model-meta' }, translate('legacyUsageHint')) : period !== 'all' && !invalidDate ? h('div', { className: 'xiu-model-meta' }, `${translate('periodModelUsage')} ${formatNumber(periodModels.get(item.key) || 0)} ${translate('tokenUnit')}`) : null)));
+      }
+      function dailyRows() {
+        return h('div', { className: 'xiu-stat-rows' }, ...stats.days.map(item => h('div', { className: 'xiu-stat-row', key: item.day },
+          h('span', { className: 'xiu-stat-label' }, item.day), h('strong', { className: 'xiu-stat-value' }, `${formatNumber(item.tokens)} ${translate('tokenUnit')}`))));
+      }
+      const messages = [!view.ready ? translate('statsLoading') : '', view.profileError ? translate('statsProfileError') : '', view.cacheError ? translate('statsCacheError') : ''].filter(Boolean);
+      return h('div', { className: 'xiu-modal-backdrop xiu-stats-backdrop', onMouseDown: event => { if (event.target === event.currentTarget) props.onClose(); } },
+        h('section', { ref: modalRef, id: 'xiu-token-stats-dialog', className: 'xiu-modal xiu-stats-modal', role: 'dialog', 'aria-modal': true, 'aria-label': translate('tokenStats') },
+          h('div', { className: 'xiu-stats-head' }, h('div', { className: 'xiu-stats-heading' }, h('span', { className: 'xiu-stats-kicker' }, translate('panel')), h('h2', { className: 'xiu-section-title' }, translate('tokenStats'))), h('button', { ref: closeRef, type: 'button', className: 'xiu-btn xiu-stats-close', onClick: props.onClose, 'aria-label': translate('close') }, '×')),
+          h('div', { className: 'xiu-stats-summary' },
+            h('div', { className: 'xiu-stats-metric primary' }, h('span', null, translate('lifetimeUsage')), h('strong', { className: 'xiu-stats-total' }, view.ready ? formatNumber(overview.total) : '—'), h('small', null, translate('tokenUnit'))),
+            h('div', { className: 'xiu-stats-metric' }, h('span', null, periodMetricLabel), h('strong', { className: 'xiu-stats-total' }, invalidDate || !view.ready ? '—' : formatNumber(stats.total)), h('small', null, periodMetricHint))),
+          h('div', { className: 'xiu-stats-controls' },
+            h('label', { className: 'xiu-stat-field' }, h('span', null, translate('statsPeriod')), h('select', { className: 'xiu-stat-select', value: period, onChange: event => changePeriod(event.target.value) },
+              h('option', { value: 'all' }, translate('periodAll')), h('option', { value: 'day' }, translate('periodDay')), h('option', { value: 'month' }, translate('periodMonth')), h('option', { value: 'year' }, translate('periodYear')))),
+            h('label', { className: 'xiu-stat-field' }, h('span', null, translate('queryDate')), h('input', { className: 'xiu-stat-input', type: inputType, value: dateDraft, disabled: period === 'all', 'aria-invalid': invalidDate || undefined, min: period === 'year' ? '1' : undefined, max: period === 'year' ? '9999' : undefined, step: period === 'year' ? 1 : undefined, inputMode: period === 'year' ? 'numeric' : undefined, onChange: event => changeDate(event.target.value), 'aria-label': translate('queryDate') }))),
+          messages.length ? h('div', { className: 'xiu-stat-empty', role: 'status', 'aria-live': 'polite' }, ...messages.map((message, index) => h('div', { key: index }, message))) : null,
+          !view.ready ? null : h('div', { className: 'xiu-stats-grid' },
+            h('section', { className: 'xiu-stat-list', 'aria-label': translate('modelShare') }, h('h3', null, translate('modelShare')), h('p', { className: 'xiu-muted' }, translate('modelShareHint')), overview.total ? modelRows() : h('div', { className: 'xiu-stat-empty', role: 'status' }, translate('noUsageRecords'))),
+            h('section', { className: 'xiu-stat-list', 'aria-label': translate('dailyUsage') }, h('h3', null, translate('dailyUsage')), invalidDate ? h('div', { className: 'xiu-stat-empty', role: 'alert' }, translate('invalidQueryDate')) : stats.total ? dailyRows() : h('div', { className: 'xiu-stat-empty', role: 'status' }, translate('noUsageRecords')))),
+          h('p', { className: 'xiu-stats-note' }, translate('usageSinceUpdate')),
+        ),
+      );
+    }
     function MainPage() {
-      const view = useGame(), [editor, setEditor] = React.useState(false), [viewer, setViewer] = React.useState(-1);
+      const view = useGame(), [editor, setEditor] = React.useState(false), [viewer, setViewer] = React.useState(-1), [statsOpen, setStatsOpen] = React.useState(false);
       // Mounted only while the layout dispatches this main key, which makes it the exact
       // signal for "the panel is on screen" that the widget toggles against.
       React.useEffect(() => { setPanelVisible(true); return () => setPanelVisible(false); }, []);
@@ -914,10 +1160,11 @@ window.__ModuleLoader__.load({
           h('header', { className: 'xiu-top' }, h('div', null, h('div', { className: 'xiu-title' }, translate('title')), h('div', { className: 'xiu-sub' }, translate('tagline')))),
           h('section', { className: 'xiu-card xiu-hero' },
             h('div', { className: 'xiu-person' }, h('button', { type: 'button', className: 'xiu-avatar', onClick: () => setEditor(true), 'aria-label': translate('editCharacter') }, avatar(view.data.character.gender, 76, view.data.character.avatar)), h('div', { className: 'xiu-person-info' }, h('div', { className: 'xiu-name' }, view.data.character.name))),
-            h(RealmDetails, { total: view.totalTokens }),
+            h(RealmDetails, { total: view.totalTokens, onOpenStats: () => setStatsOpen(true) }),
             h('div', { className: 'xiu-progress', role: 'progressbar', 'aria-label': translate('progress'), 'aria-valuenow': Math.round(progress), 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('i', { style: { width: `${progress}%` } })),
             h('div', { className: 'xiu-row' }, h('span', { className: 'xiu-progress-label xiu-num' }, `${translate('thisRealm')} ${progressText(view.totalTokens)}${realm.requirement ? ` ${translate('tokenUnit')}` : ''}`), h('span', { className: 'xiu-muted xiu-num' }, realm.requirement ? `${translate('remaining')} ${formatNumber(realm.threshold - view.totalTokens)}` : translate('noNext'))),
             h('div', { className: 'xiu-sub' }, realm.requirement ? `${translate('nextRealm')} · ${REALMS[realm.index + 1]}` : translate('noNext'))),
+
           h('section', { className: 'xiu-card xiu-gallery-card', 'aria-label': translate('gallery') },
             h('div', { className: 'xiu-gallery-head' }, h('h2', { className: 'xiu-section-title' }, translate('gallery')), h('span', { className: 'xiu-muted xiu-num' }, `${gallery.length}/${GALLERY_MAX}`)),
             gallery.length
@@ -928,6 +1175,7 @@ window.__ModuleLoader__.load({
         )),
         viewer >= 0 && gallery.length && viewer < gallery.length ? h(Lightbox, { images: gallery, index: viewer, onClose: () => setViewer(-1) }) : null,
         editor ? h(CharacterEditor, { onClose: () => setEditor(false) }) : null,
+        h(UsageStatistics, { open: statsOpen, onClose: () => setStatsOpen(false) }),
       );
     }
     return {

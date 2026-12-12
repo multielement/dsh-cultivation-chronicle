@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { usageProjectionDefinition, USAGE_PROJECTION_KEY } from './usage-projection.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dshRoot = process.env.DSH_INSTALL_DIR || '/usr/local/lib/node_modules/@deepseek-ai/dsh';
@@ -19,6 +20,7 @@ const testedSource = source.replace(marker, `    return {
       __test: {
         normalizeData, mergeData, totalEarned, realmFor, percentFor, progressText, widgetProgress, cumulativeGate,
         normalizeRanges, intervalLength, observeUsage, applySessionList, hydrate, persistNow,
+        normalizeDateKey, localDateKey, normalizeModel, normalizeUsageEntries, aggregateUsage, usageOverview, formatUsagePercent, queryDateKey,
         changeCharacter, unwrapRemote, findProfileNamespace, PORTRAITS, portraitPools,
         portraitIndexFor, normalizeAvatar, avatarFileError, avatarCrop, saveCharacterDraft,
         selectPanel, togglePanel, setPanelVisible, panelVisibility,
@@ -28,7 +30,7 @@ const testedSource = source.replace(marker, `    return {
         configure(data, ctx, prepared = true) {
           gameData = normalizeData(data); pluginCtx = ctx; profileForm = ctx?.configForms?.get(PROFILE_ENTRY_ID) || null;
           ready = prepared; disposed = false; baselines.clear(); knownSessionIds.clear(); catalogStarted = false;
-          pendingTokens = new Map(); profileWritable = false; profileNamespace = null; lastSaved = '';
+          pendingTokens = new Map(); attributionFloors.clear(); attributedSnapshots.clear(); profileWritable = false; profileNamespace = null; lastSaved = '';
           creditQueue = Promise.resolve(); saveQueue = Promise.resolve(); saveTimer = null;
           pendingCharacter = null; profileError = ''; cacheError = '';
           publish();
@@ -41,10 +43,10 @@ const usage = (input, output = 0, read = 0, write = 0) => ({ uncachedInputTokens
 const listOf = (rows, phase = 'ready') => ({
   phase,
   ids: rows.map(row => row.id),
-  byId: Object.fromEntries(rows.map(row => [row.id, { blank: row.blank === true, ...row.meta, projectionValues: row.usage ? { tokenUsage: row.usage } : {} }])),
-  projectionsBySession: Object.fromEntries(rows.map(row => [row.id, { state: row.state || 'ready', values: row.usage ? { tokenUsage: row.usage } : {} }])),
+  byId: Object.fromEntries(rows.map(row => [row.id, { blank: row.blank === true, ...row.meta, projectionValues: { ...(row.usage ? { tokenUsage: row.usage } : {}), ...(row.model ? { modelSelection: row.model } : {}), ...(row.attributedSummary ? { [USAGE_PROJECTION_KEY]: row.attributedSummary } : {}) } }])),
+  projectionsBySession: Object.fromEntries(rows.map(row => [row.id, { state: row.state || 'ready', values: { ...(row.usage ? { tokenUsage: row.usage } : {}), ...(row.model ? { modelSelection: row.model } : {}), ...(row.attributed ? { [USAGE_PROJECTION_KEY]: row.attributed } : {}) } }])),
 });
-const defaultData = () => ({ version: 4, character: { name: '青竹', gender: 'male', avatar: '', updatedAt: 0 }, legacyEarnedBySession: {}, usageRangesBySession: {}, usageFloorBySession: {}, earnedBySession: {} });
+const defaultData = () => ({ version: 5, character: { name: '青竹', gender: 'male', avatar: '', updatedAt: 0 }, legacyEarnedBySession: {}, usageRangesBySession: {}, usageFloorBySession: {}, usageLedgerBySession: {}, earnedBySession: {} });
 function remoteView(response) { return response?.ok === true ? response.value : response; }
 function engine({ data = defaultData(), remote = {}, prepared = true, storage = new Map(), writeFails = false, locks } = {}) {
   let definition, now = Date.parse('2026-12-11T12:00:00+08:00'), clock = 0, nextTimer = 0;
@@ -131,7 +133,7 @@ function engine({ data = defaultData(), remote = {}, prepared = true, storage = 
 }
 
 const checks = {};
-assert.equal(pkg.version, '0.5.9');
+assert.equal(pkg.version, '0.6.0');
 assert.ok(requireDsh('semver').satisfies(JSON.parse(fs.readFileSync(path.join(dshRoot, 'package.json'), 'utf8')).version, pkg.engines.dsh));
 assert.equal(requireDsh('js-yaml').load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))[0].insert[0].name, pkg.name);
 assert.equal(pkg.dsh.client.platform, 'web', 'Web is the GUI contract for Browser, Desktop and DSHA WebView');
@@ -156,6 +158,22 @@ assert.ok(source.includes('indexedDB.open(') && source.includes('galleryPut(id, 
 assert.ok(source.includes('URL.createObjectURL(blob)'), 'rendering decodes the stored original bytes');
 assert.ok(source.includes("className: 'xiu-gallery-open'"), 'every tile is a button that opens the viewer');
 checks.manifestAndStaticUi = 'pass';
+assert.ok(source.includes("className: 'xiu-realm-head'"));
+assert.ok(source.includes("className: 'xiu-btn xiu-stats-trigger'") && source.includes("'aria-haspopup': 'dialog'"));
+assert.ok(source.includes('[statsOpen, setStatsOpen] = React.useState(false)'));
+assert.ok(source.includes('h(UsageStatistics, { open: statsOpen, onClose: () => setStatsOpen(false) })'));
+assert.ok(!source.includes('h(UsageStatistics, null)') && !source.includes('xiu-stats-card'));
+assert.ok(source.includes("className: 'xiu-modal xiu-stats-modal'") && source.includes('backdrop-filter:blur(28px)'));
+assert.ok(source.includes('background:linear-gradient(145deg,color-mix(in srgb,var(--dsw-alias-brand-primary)'));
+assert.ok(source.includes("translate('lifetimeUsage')") && source.includes("translate('periodUsage')"));
+assert.ok(source.includes("period === 'all' ? translate('datedUsageTotal')"));
+assert.ok(source.includes("period === 'all' ? translate('datedUsageHint')"));
+assert.ok(css.includes('.xiu-btn.xiu-stats-trigger{min-height:44px}') && css.includes('.xiu-stats-modal .xiu-stats-close{width:44px;min-height:44px}'));
+assert.ok(source.includes("id: 'xiu-token-stats-dialog'") && source.includes('if (!props.open) return null;'));
+assert.ok(source.includes("event.key === 'Escape'") && source.includes('previous?.focus?.()'));
+assert.ok(source.includes("translate('lifetimeUsage')") && source.includes("translate('periodUsage')"));
+assert.ok(source.includes('formatUsagePercent(item.percentage)') && source.includes('item.tokens / total * 100'));
+checks.statisticsBehindRealmEntry = 'pass';
 
 {
   const { api, storage } = engine();
@@ -171,7 +189,7 @@ checks.manifestAndStaticUi = 'pass';
   api.applySessionList(listOf([{ id: 'old', usage: usage(90000100, 20, 30, 40) }]));
   assert.equal(api.snapshot.totalTokens, 290, 'stale or corrected projections must not recount');
   const saved = JSON.parse(storage.get(CACHE_KEY));
-  assert.equal(saved.version, 4);
+  assert.equal(saved.version, 5);
   assert.equal(saved.earnedBySession.old, 190);
   checks.liveGrowthDeletionAndIdempotency = 'pass';
 }
@@ -195,10 +213,10 @@ checks.manifestAndStaticUi = 'pass';
   assert.equal(migrated.usageFloorBySession.old, 500);
   assert.equal(migrated.character.name, '云舟');
   assert.equal(migrated.character.gender, 'female');
-  assert.equal(migrated.version, 4);
+  assert.equal(migrated.version, 5);
   assert.ok(!('rewards' in migrated) && !('dailyDrops' in migrated));
   const clean = api.normalizeData({ ...old, earnedBySession: {}, creditedUsageBySession: {} });
-  assert.deepEqual(Object.keys(clean).sort(), ['character', 'earnedBySession', 'legacyEarnedBySession', 'usageFloorBySession', 'usageRangesBySession', 'version'].sort());
+  assert.deepEqual(Object.keys(clean).sort(), ['character', 'earnedBySession', 'legacyEarnedBySession', 'usageFloorBySession', 'usageLedgerBySession', 'usageRangesBySession', 'version'].sort());
   checks.v3MigrationDropsRewardFieldsAndKeepsProgress = 'pass';
 }
 {
@@ -255,7 +273,7 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
   api.changeCharacter('听雪', 'female');
   await api.persistNow();
   assert.equal(calls, 1); assert.equal(saved.character.name, '听雪');
-  assert.equal(saved.version, 4);
+  assert.equal(saved.version, 5);
   checks.sharedConfigFormWriteAndCharacterPersistence = 'pass';
 }
 {
@@ -316,7 +334,7 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
   assert.equal(first.api.snapshot.totalTokens, 1077, 'v3 progress and usage observed during hydration are preserved');
 
   const migrated = JSON.parse(storage.get(CACHE_KEY));
-  assert.equal(migrated.version, 4); assert.ok(!('rewards' in migrated));
+  assert.equal(migrated.version, 5); assert.ok(!('rewards' in migrated));
   const reloaded = engine({ storage, prepared: false });
   reloaded.api.applySessionList(listOf([{ id: 'live', usage: usage(900000) }])); await reloaded.api.hydrate();
   assert.equal(reloaded.api.snapshot.totalTokens, 1077, 'reload keeps progress and excludes offline historical usage');
@@ -491,5 +509,229 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
     assert.ok(['CC-BY-3.0', 'CC-BY-SA-3.0'].includes(item.license)); assert.ok(item.artist && item.sourceURL && item.attribution);
   }
   checks.portraitAssetsLicensesAndContentRevisions = 'pass';
+}
+{
+  const harness = engine();
+  const pendingModel = harness.api.normalizeModel({ lastUsed: null, next: { provider: 'google', model: 'not-yet-used' } });
+  assert.equal(pendingModel.provider, 'unknown'); assert.equal(pendingModel.model, 'unknown', 'the next model selection is not usage evidence');
+  const dayOne = harness.api.localDateKey(Date.parse('2026-12-11T12:00:00+08:00'));
+  const dayTwo = harness.api.localDateKey(Date.parse('2026-12-12T12:00:00+08:00'));
+  const firstModel = { lastUsed: { provider: 'openai', model: 'gpt-5' } };
+  const secondModel = { lastUsed: { provider: 'google', model: 'gemini-3-pro' } };
+  harness.api.applySessionList(listOf([{ id: 'tracked', usage: usage(100), model: firstModel }], 'loading'));
+  harness.api.applySessionList(listOf([{ id: 'tracked', usage: usage(150), model: firstModel }]));
+  harness.setNow('2026-12-12T12:00:00+08:00');
+  harness.api.applySessionList(listOf([{ id: 'tracked', usage: usage(225), model: secondModel }]));
+  harness.api.applySessionList(listOf([{ id: 'tracked', usage: usage(225), model: firstModel }]));
+  await harness.api.flush();
+  const saved = harness.api.data;
+  assert.equal(saved.earnedBySession.tracked, 125, 'model/date ledger keeps the same cultivation total');
+  assert.equal(saved.usageLedgerBySession.tracked.length, 2, 'each newly observed range becomes one ledger entry');
+  assert.equal(saved.usageLedgerBySession.tracked[0].observedAt, Date.parse('2026-12-11T12:00:00+08:00'));
+  assert.equal(saved.usageLedgerBySession.tracked[1].observedAt, Date.parse('2026-12-12T12:00:00+08:00'));
+  const dayOneStats = harness.api.aggregateUsage(saved, 'day', dayOne);
+  const dayTwoStats = harness.api.aggregateUsage(saved, 'day', dayTwo);
+  assert.equal(dayOneStats.total, 50); assert.equal(dayOneStats.models[0].provider, 'openai'); assert.equal(dayOneStats.models[0].model, 'gpt-5');
+  assert.equal(dayTwoStats.total, 75); assert.equal(dayTwoStats.models[0].provider, 'google'); assert.equal(dayTwoStats.models[0].model, 'gemini-3-pro');
+  const monthStats = harness.api.aggregateUsage(saved, 'month', dayOne);
+  assert.equal(monthStats.total, 125); assert.equal(monthStats.days.map(item => item.tokens).sort((a, b) => a - b).join(','), '50,75');
+  const yearStats = harness.api.aggregateUsage(saved, 'year', dayOne);
+  assert.equal(yearStats.total, 125); assert.equal(yearStats.models.length, 2);
+  const merged = harness.api.mergeData(saved, saved);
+  assert.equal(harness.api.aggregateUsage(merged, 'month', dayOne).total, 125, 'merging the same ledger twice remains idempotent');
+  checks.modelDailyMonthlyYearlyUsage = 'pass';
+}
+
+
+{
+  const { api } = engine();
+  assert.equal(api.normalizeDateKey('2024-02-29'), '2024-02-29');
+  for (const date of ['2025-02-29', '2026-04-31', '2026-13-01', '2026-00-01', '0000-01-01', '2026-01-00', '2026-1-01']) assert.equal(api.normalizeDateKey(date), '');
+  const entry = (from, to, date, provider, model, observedAt = 0) => ({ from, to, date, provider, model, observedAt });
+  const entries = [entry(0, 10, '2025-12-31', 'one', 'same'), entry(10, 30, '2026-01-01', 'one', 'same'), entry(30, 60, '2026-12-31', 'two', 'same'), entry(60, 100, '2027-01-01', 'one', 'same')];
+  const data = api.normalizeData({ ...defaultData(), usageRangesBySession: { scoped: [[0, 100]] }, usageLedgerBySession: { scoped: entries } });
+  assert.equal(api.aggregateUsage(data, 'day', '2026-12-30').total, 0);
+  assert.equal(api.aggregateUsage(data, 'month', '2026-12-01').total, 30);
+  assert.equal(api.aggregateUsage(data, 'year', '2026-07-02').total, 50);
+  assert.equal(api.aggregateUsage(data, 'all', '2026-07-02').total, 100);
+  assert.equal(api.aggregateUsage(data, 'year', '2026-07-02').models.length, 2, 'identical model names from different providers remain distinguishable');
+  const save = usageLedgerBySession => ({ ...defaultData(), usageRangesBySession: { scoped: [[0, 300]] }, usageLedgerBySession: { scoped: usageLedgerBySession } });
+  const a = save([entry(0, 300, '2026-12-11', 'z', 'late')]);
+  const b = save([entry(100, 200, '2026-12-11', 'a', 'earlier')]);
+  const c = save([entry(50, 250, '2026-12-11', 'm', 'middle')]);
+  const ledger = data => JSON.stringify(data.usageLedgerBySession);
+  const ab = api.mergeData(a, b);
+  assert.equal(ledger(ab), ledger(api.mergeData(b, a)), 'ledger merge is commutative');
+  assert.equal(ledger(api.mergeData(ab, c)), ledger(api.mergeData(a, api.mergeData(b, c))), 'overlapping attribution stays associative after splitting intervals');
+  assert.equal(api.aggregateUsage(api.mergeData(ab, c), 'all', '2026-12-11').total, 300, 'overlapping ranges count only once');
+  const unknownSave = save([entry(0, 60, '2026-12-11', 'unknown', 'unknown', 100)]);
+  const knownSave = save([entry(0, 60, '2026-12-12', 'openai', 'gpt-5', 200)]);
+  const corrected = api.mergeData(unknownSave, knownSave);
+  assert.equal(corrected.usageLedgerBySession.scoped.length, 1);
+  assert.equal(corrected.usageLedgerBySession.scoped[0].model, 'gpt-5', 'known route evidence replaces unknown attribution');
+  assert.equal(api.aggregateUsage(corrected, 'day', '2026-12-11').total, 0);
+  assert.equal(api.aggregateUsage(corrected, 'day', '2026-12-12').total, 60);
+  assert.equal(ledger(corrected), ledger(api.mergeData(knownSave, unknownSave)), 'known attribution correction is commutative');
+  const dateConflict = api.normalizeUsageEntries([
+    entry(0, 30, '2026-12-11', 'openai', 'gpt-5', 200),
+    entry(0, 30, '2026-12-12', 'openai', 'gpt-5', 300),
+  ]);
+  assert.equal(dateConflict.length, 1);
+  assert.equal(dateConflict[0].date, '2026-12-11', 'the earliest known observation wins when concurrent snapshots disagree on date');
+  checks.unknownToKnownAndCrossDayCorrection = 'pass';
+  checks.calendarBoundariesAndAssociativeLedger = 'pass';
+}
+{
+  const storage = new Map();
+  const pending = engine({ storage, prepared: false });
+  pending.api.observeUsage('hydrating', usage(100));
+  pending.api.observeUsage('hydrating', usage(125), { lastUsed: { provider: 'a', model: 'old' }, next: { provider: 'b', model: 'pending' } });
+  pending.setNow('2026-12-12T12:00:00+08:00');
+  pending.api.observeUsage('hydrating', usage(175), { lastUsed: { provider: 'b', model: 'new' } });
+  await pending.api.hydrate();
+  const ledger = pending.api.data.usageLedgerBySession.hydrating;
+  assert.equal(ledger.length, 2, 'hydration buffers preserve separate dates and routes');
+  assert.equal(ledger[0].model, 'old', 'unused pending model choices receive no usage');
+  assert.equal(ledger[1].model, 'new');
+  assert.equal(pending.api.aggregateUsage(pending.api.data, 'all', '2026-12-12').total, 75);
+  const reloaded = engine({ storage, prepared: false });
+  await reloaded.api.hydrate();
+  assert.equal(JSON.stringify(reloaded.api.data.usageLedgerBySession), JSON.stringify(pending.api.data.usageLedgerBySession), 'new statistics survive reload');
+  const v4 = { version: 4, character: { name: '留存', gender: 'female' }, legacyEarnedBySession: { deleted: 700 }, usageRangesBySession: { active: [[100, 300]] } };
+  const migrated = reloaded.api.normalizeData(v4);
+  assert.equal(reloaded.api.totalEarned(migrated), 900);
+  assert.equal(reloaded.api.aggregateUsage(migrated, 'all', '2026-12-12').total, 0, 'v4 cultivation remains while dated usage starts empty');
+  checks.statisticsHydrationReloadAndV4Migration = 'pass';
+}
+{
+  const { api } = engine();
+  const data = api.normalizeData({
+    ...defaultData(),
+    legacyEarnedBySession: { old: 400 },
+    usageRangesBySession: { current: [[0, 600]] },
+    usageLedgerBySession: { current: [{ from: 0, to: 600, date: '2026-12-12', provider: 'openai', model: 'gpt-5', observedAt: 200 }] },
+  });
+  const overview = api.usageOverview(data);
+  assert.equal(overview.total, 1000);
+  assert.equal(overview.recorded, 600);
+  assert.equal(api.aggregateUsage(data, 'all', '2026-12-12').total, 600, 'dated ledger amount remains distinct from the preserved legacy total');
+  assert.equal(overview.models.find(item => item.model === 'gpt-5').percentage, 60);
+  assert.equal(overview.models.find(item => item.legacy).percentage, 40);
+  assert.equal(api.formatUsagePercent(60), '60.0%');
+  assert.equal(api.formatUsagePercent(.05), '<0.1%');
+  assert.equal(api.queryDateKey('2026', 'year'), '2026-01-01');
+  assert.equal(api.queryDateKey('2026-12', 'month'), '2026-12-01');
+  assert.equal(api.queryDateKey('2026-02-30', 'day'), '');
+  checks.allTimeTotalAndModelShares = 'pass';
+}
+
+{
+  // 宿主投影：模型归属与用量在同一次发布里落下，客户端只做区间去重。
+  const projection = usageProjectionDefinition;
+  const t0 = Date.parse('2026-12-12T09:00:00+08:00');
+  const day2 = t0 + 86400000;
+  const stamp = (type, data, seq, time = t0) => ({ type, data, seq, time });
+  const assistant = (turn, step, provider, model, tokens, seq, time = t0) => stamp('assistant/message', {
+    turn, step,
+    message: { role: 'assistant', source: { kind: 'model', provider, model }, content: [] },
+    stream: [],
+    usage: { inputTokens: tokens[0], outputTokens: tokens[1] },
+  }, seq, time);
+  const events = [
+    stamp('step/start', { turn: 1, step: 1 }, 1),
+    stamp('request/header', { header: { config: { provider: 'openai', model: 'gpt-5' } }, reason: 'initial' }, 2),
+    assistant(1, 1, 'openai', 'gpt-5', [100, 20], 3),
+    // 同一请求的纠正上报：整段替换，不重复累加
+    assistant(1, 1, 'openai', 'gpt-5', [130, 25], 4, t0 + 1000),
+    // 重试开启新计费段；请求头保留旧路由，但结算消息自带真实模型
+    stamp('llm/retry-started', { turn: 1, step: 1 }, 5, t0 + 2000),
+    assistant(1, 1, 'google', 'gemini-3-pro', [40, 10], 6, t0 + 3000),
+    stamp('step/start', { turn: 1, step: 2 }, 7, t0 + 4000),
+    stamp('request/header', { header: { config: { provider: 'google', model: 'gemini-3-pro' } }, reason: 'route-change' }, 8, t0 + 4000),
+    assistant(1, 2, 'google', 'gemini-3-pro', [45, 5], 9, t0 + 5000),
+    stamp('step/start', { turn: 2, step: 1 }, 10, day2),
+    stamp('request/header', { header: { config: { provider: 'openai', model: 'gpt-5' } }, reason: 'route-change' }, 11, day2),
+    assistant(2, 1, 'openai', 'gpt-5', [60, 15], 12, day2),
+  ];
+  let state = projection.init({}, 0);
+  for (const event of events) state = projection.apply(state, event);
+  const view = projection.wire.view(state);
+  assert.equal(projection.wire.viewSchema.parse(view), view, 'the wire view passes its own schema');
+  assert.equal(JSON.stringify(projection.stateSchema.parse(JSON.parse(JSON.stringify(state)))), JSON.stringify(JSON.parse(JSON.stringify(state))), 'persisted state replays through the state schema');
+  // 与内置 tokenUsage 投影同一份事件必须给出同一总量，否则客户端基线会在两个来源间来回跳。
+  const tokenMeterPath = path.join(dshRoot, 'node_modules/@deepseek-ai/dsh-token-meter/lib/types/usage-projection.js');
+  const { tokenUsageProjectionDefinition } = await import(pathToFileURL(tokenMeterPath).href);
+  let meterState = tokenUsageProjectionDefinition.init();
+  for (const event of events) meterState = tokenUsageProjectionDefinition.apply(meterState, event);
+  const meterBuckets = tokenUsageProjectionDefinition.wire.view(meterState);
+  const meterTotal = meterBuckets.uncachedInputTokens + meterBuckets.outputTokens + meterBuckets.cacheReadTokens + meterBuckets.cacheWriteTokens;
+  assert.equal(view.total, meterTotal, 'the attributed total matches the built-in tokenUsage total for the same log');
+  const idle = projection.apply(state, stamp('turn/end', { turn: 2, reason: { kind: 'completed' } }, 13, day2));
+  assert.equal(idle, state, 'unrelated events keep the same state reference so nothing downstream republishes');
+  assert.equal(view.total, 330, 'the authoritative total equals the settled four-bucket usage sum');
+  assert.deepEqual(view.segments.map(item => [item.from, item.to, item.provider, item.model]), [
+    [0, 155, 'openai', 'gpt-5'],
+    [155, 205, 'google', 'gemini-3-pro'],
+    [205, 255, 'google', 'gemini-3-pro'],
+    [255, 330, 'openai', 'gpt-5'],
+  ], 'a correction replaces its own request range, a retry appends, and each segment carries its own route');
+
+  const client = engine();
+  client.setNow('2026-12-12T09:00:00+08:00');
+  client.api.applySessionList(listOf([]));
+  client.api.applySessionList(listOf([{ id: 'attributed', attributed: view }]));
+  await client.api.flush();
+  const saved = client.api.data;
+  assert.equal(saved.earnedBySession.attributed, 330, 'the cultivated total follows the projection total once');
+  assert.equal(saved.usageLedgerBySession.attributed.length, 4, 'every request segment lands with its own model and date');
+  assert.equal(saved.usageLedgerBySession.attributed[0].provider, 'openai');
+  assert.equal(saved.usageLedgerBySession.attributed[1].model, 'gemini-3-pro');
+  assert.equal(saved.usageLedgerBySession.attributed[3].date, '2026-12-13', 'the second day keeps its own date key');
+  const dayOne = client.api.aggregateUsage(saved, 'day', '2026-12-12');
+  const dayTwo = client.api.aggregateUsage(saved, 'day', '2026-12-13');
+  assert.equal(dayOne.total, 255);
+  assert.equal(dayTwo.total, 75);
+  assert.equal(dayOne.models.find(item => item.model === 'gemini-3-pro').tokens, 100);
+  // 同一份快照重复投递（新对象）不得二次记账
+  client.api.applySessionList(listOf([{ id: 'attributed', attributed: JSON.parse(JSON.stringify(view)) }]));
+  await client.api.flush();
+  assert.equal(client.api.data.earnedBySession.attributed, 330, 'a re-delivered snapshot stays idempotent');
+  assert.equal(client.api.data.usageLedgerBySession.attributed.length, 4, 'a re-delivered snapshot adds no ledger row');
+  checks.hostProjectionRequestAttribution = 'pass';
+}
+{
+  // 存量会话不回填：已存在的累计位置只接受其后的新增归属。
+  const projection = usageProjectionDefinition;
+  const t0 = Date.parse('2026-12-12T09:00:00+08:00');
+  const stamp = (type, data, seq, time = t0) => ({ type, data, seq, time });
+  const assistant = (turn, step, provider, model, tokens, seq, time = t0) => stamp('assistant/message', {
+    turn, step,
+    message: { role: 'assistant', source: { kind: 'model', provider, model }, content: [] },
+    stream: [],
+    usage: { inputTokens: tokens[0], outputTokens: tokens[1] },
+  }, seq, time);
+  let state = projection.init({}, 0);
+  for (const event of [
+    stamp('step/start', { turn: 1, step: 1 }, 1),
+    stamp('request/header', { header: { config: { provider: 'openai', model: 'gpt-5' } }, reason: 'initial' }, 2),
+    assistant(1, 1, 'openai', 'gpt-5', [900, 100], 3),
+    stamp('step/start', { turn: 2, step: 1 }, 4),
+    assistant(2, 1, 'google', 'gemini-3-pro', [150, 50], 5),
+  ]) state = projection.apply(state, event);
+  const view = projection.wire.view(state);
+  assert.equal(view.total, 1200);
+  const cold = engine();
+  cold.setNow('2026-12-12T09:00:00+08:00');
+  // 首轮列表（尚未进入 ready 目录）里的存量会话只建立基线
+  cold.api.applySessionList(listOf([{ id: 'cold', usage: usage(1000), model: { lastUsed: { provider: 'openai', model: 'gpt-4o' } } }]));
+  cold.api.applySessionList(listOf([{ id: 'cold', usage: usage(1000), model: { lastUsed: { provider: 'openai', model: 'gpt-4o' } }, attributed: view }]));
+  await cold.api.flush();
+  const saved = cold.api.data;
+  assert.equal(saved.earnedBySession.cold, 200, 'only usage above the recorded baseline is credited');
+  assert.equal(saved.usageLedgerBySession.cold.length, 1, 'the historical segment receives no fabricated date or model');
+  assert.equal(saved.usageLedgerBySession.cold[0].provider, 'google');
+  assert.equal(saved.usageLedgerBySession.cold[0].from, 1000);
+  assert.equal(saved.usageLedgerBySession.cold[0].to, 1200);
+  checks.attributionNoBackfill = 'pass';
 }
 console.log(JSON.stringify({ version: pkg.version, checks, verification: 'Logic, Client manifest, and package checks only; connected running UI remains unverified.' }, null, 2));

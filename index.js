@@ -1,11 +1,15 @@
 import z from '@deepseek-ai/schemastery'
+import { usageProjectionDefinition } from './usage-projection.js'
+
+export const inject = ['sessionProjections']
 
 const initialState = JSON.stringify({
-  version: 4,
+  version: 5,
   character: { name: '青竹', gender: 'male', avatar: '', updatedAt: 0 },
   legacyEarnedBySession: {},
   usageRangesBySession: {},
   usageFloorBySession: {},
+  usageLedgerBySession: {},
   earnedBySession: {},
 })
 
@@ -15,7 +19,8 @@ export const Config = z.object({
 })
 
 /** Host half: keeps the internal JSON field out of the generated Settings page. */
-export function apply(ctx) {
+export async function apply(ctx) {
+  await ctx.sessionProjections.register(usageProjectionDefinition)
   ctx.inject(['settings'], child => {
     child.effect(() => child.settings.configure({ auto: false }, ctx.fiber))
   })

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-cultivation-chronicle",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Live cultivation progress with random gender portraits and custom uploaded avatars",
@@ -13,6 +13,7 @@
   },
   "files": [
     "index.js",
+    "usage-projection.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
