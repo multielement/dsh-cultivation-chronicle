@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "Live cultivation progress with random gender portraits and custom uploaded avatars",
+  "description": "DSH 客户端插件「修仙历世」：把会话 token 用量折算成修仙境界进度，按模型与日期统计用量",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
