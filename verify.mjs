@@ -4,7 +4,6 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
-import { createHash } from 'node:crypto';
 import { usageProjectionDefinition, USAGE_PROJECTION_KEY } from './usage-projection.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -21,9 +20,9 @@ const testedSource = source.replace(marker, `    return {
         normalizeData, mergeData, totalEarned, realmFor, percentFor, progressText, widgetProgress, cumulativeGate,
         normalizeRanges, intervalLength, observeUsage, applySessionList, hydrate, persistNow,
         normalizeDateKey, localDateKey, normalizeModel, normalizeUsageEntries, aggregateUsage, usageOverview, formatUsagePercent, queryDateKey,
-        changeCharacter, unwrapRemote, findProfileNamespace, PORTRAITS, portraitPools,
-        portraitIndexFor, normalizeAvatar, avatarFileError, avatarCrop, saveCharacterDraft,
-        selectPanel, togglePanel, setPanelVisible, panelVisibility,
+        changeCharacter, unwrapRemote, findProfileNamespace,
+        normalizeAvatar, avatarFileError, avatarCrop, saveCharacterDraft,
+        selectPanel, togglePanel, setPanelVisible, panelVisibility, MainPage,
         normalizeGallery, normalizeGalleryItem, galleryLayout, GALLERY_MAX,
         clampZoom, nextZoom, LIGHTBOX_MAX_ZOOM, LIGHTBOX_STEP,
         galleryFileError, galleryId, GALLERY_FILE_MAX_BYTES, GALLERY_TYPES,
@@ -112,8 +111,7 @@ function engine({ data = defaultData(), remote = {}, prepared = true, storage = 
       setItem(key, value) { if (writeFails) throw new Error('Quota exceeded'); storage.set(key, value); },
     },
   });
-  const moduleRequire = name => { assert.equal(name, 'react'); return {}; };
-  moduleRequire.asset = reference => reference;
+  const moduleRequire = name => { assert.equal(name, 'react'); return ReactMock; };
   const definitionValue = definition.factory(moduleRequire), api = definitionValue.__test;
   const ctx = { remote: { settings: remoteSettings }, configForms: { get(name) { assert.equal(name, PROFILE_NS); return form; } } };
   api.configure(data, ctx, prepared);
@@ -132,8 +130,45 @@ function engine({ data = defaultData(), remote = {}, prepared = true, storage = 
   };
 }
 
+// 面板渲染检查用的最小 React：只够把 MainPage 的 h() 树摊平，不做真实挂载。
+const ReactMock = {
+  Fragment: Symbol.for('react.fragment'),
+  createElement(type, props, ...children) {
+    return { type, props: props || {}, children: children.flat(Infinity).filter(child => child !== null && child !== undefined && child !== false && child !== true) };
+  },
+  useState(value) { return [typeof value === 'function' ? value() : value, () => {}]; },
+  useEffect() {},
+  useRef(value) { return { current: value === undefined ? null : value }; },
+  useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot(); },
+  useReducer(_reducer, initial) { return [initial, () => {}]; },
+};
+function renderTree(node) {
+  if (node === null || node === undefined || node === false || node === true) return null;
+  if (Array.isArray(node)) return node.map(renderTree).filter(Boolean);
+  if (typeof node !== 'object') return { text: String(node) };
+  const { type, props = {}, children = [] } = node;
+  if (type === ReactMock.Fragment) return children.map(renderTree).filter(Boolean);
+  if (typeof type === 'function') return renderTree(type(props));
+  const rendered = { type, className: props.className || '', props, children: [] };
+  if (type !== 'style' && type !== 'script') rendered.children = children.map(renderTree).filter(Boolean);
+  return rendered;
+}
+function textOf(node) {
+  if (!node) return '';
+  if (node.text !== undefined) return node.text;
+  return (node.children || []).map(textOf).join(' ');
+}
+function findAll(node, predicate, found = []) {
+  if (!node) return found;
+  if (Array.isArray(node)) { for (const child of node) findAll(child, predicate, found); return found; }
+  if (predicate(node)) found.push(node);
+  for (const child of node.children || []) findAll(child, predicate, found);
+  return found;
+}
+function hasClass(node, name) { return String(node && node.className || '').split(/\s+/).includes(name); }
+
 const checks = {};
-assert.equal(pkg.version, '0.6.0');
+assert.equal(pkg.version, '0.7.0');
 assert.ok(requireDsh('semver').satisfies(JSON.parse(fs.readFileSync(path.join(dshRoot, 'package.json'), 'utf8')).version, pkg.engines.dsh));
 assert.equal(requireDsh('js-yaml').load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))[0].insert[0].name, pkg.name);
 assert.equal(pkg.dsh.client.platform, 'web', 'Web is the GUI contract for Browser, Desktop and DSHA WebView');
@@ -231,10 +266,14 @@ checks.statisticsBehindRealmEntry = 'pass';
   assert.equal(qi.within, 9999); assert.equal(qi.requirement, 10000); assert.equal(api.percentFor(9999), 99.99);
   const foundation = api.realmFor(12500);
   assert.equal(foundation.name, '筑基'); assert.equal(foundation.within, 2500); assert.equal(foundation.requirement, 90000);
-  assert.equal(api.progressText(12500), '2,500 / 90,000', 'the panel prints the interval inside the realm, not the lifetime total');
-assert.ok(!source.includes('progressText(view.totalTokens, true)'), 'progressText takes no compact flag');
-assert.ok(source.includes("translate('thisRealm')") && source.includes("translate('remaining')"), 'both clients label the numbers they print');
-assert.ok(!source.includes('/ 10) / 10}%`'), 'no bare percentage readouts are left in the UI');
+  assert.equal(foundation.threshold, 100000);
+  assert.equal(api.progressText(12500), '12,500 / 100,000', 'the panel prints the lifetime total against the absolute gate, never the 90M span');
+  assert.equal(api.percentFor(12500), 12.5, 'the bar measures the lifetime total against the gate');
+  assert.ok(!source.includes('progressText(view.totalTokens, true)'), 'progressText takes no compact flag');
+  assert.ok(!source.includes("translate('remaining')") && !source.includes("translate('nextRealm')"), 'the remaining-tokens and next-realm lines are gone from the panel');
+  assert.ok(source.includes("translate('thisRealm')"), 'the panel keeps the concrete reading under the progress bar');
+  assert.ok(!source.includes('/ 10) / 10}%`'), 'no bare percentage readouts are left in the UI');
+  assert.ok(source.includes("className: 'xiu-top xiu-top-title'"), 'the masthead sits centred at the top of the header');
 assert.equal(api.widgetProgress(173400000), '173.4M / 1B', 'the widget prints lifetime tokens against the next absolute gate');
 assert.equal(api.widgetProgress(9999), '10K / 10K', 'below the first gate the badge still shows the target');
 assert.equal(api.widgetProgress(0), '0 / 10K', 'the first gate is the target from zero');
@@ -246,6 +285,36 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
   assert.equal(api.realmFor(100000000000).name, '飞升');
   assert.equal(api.percentFor(100000000000), 100);
   checks.absoluteTenfoldThresholdsAndIntervalProgress = 'pass';
+}
+{
+  // 按截图重排后的面板：标题回到顶部中间，境界与用量进卡片，进度条下保留具体读数。
+  const { api } = engine({ data: { ...defaultData(), character: { name: '白鹿', gender: 'female', avatar: '', gallery: [], updatedAt: 5 }, legacyEarnedBySession: { seed: 226828713 } } });
+  const tree = renderTree(api.MainPage());
+  const main = findAll(tree, node => hasClass(node, 'xiu-panel'))[0];
+  assert.ok(main, 'the panel renders');
+  const shell = findAll(main, node => hasClass(node, 'xiu-shell'))[0];
+  assert.ok(shell, 'the shell grid renders');
+  const header = shell.children.find(child => hasClass(child, 'xiu-top'));
+  const hero = shell.children.find(child => hasClass(child, 'xiu-hero'));
+  const gallery = shell.children.find(child => hasClass(child, 'xiu-gallery-card'));
+  assert.ok(header && hero && gallery, 'header, hero card and gallery render in order');
+  assert.ok(hasClass(header, 'xiu-top-title'), 'the masthead is the centred top row');
+  const headerText = textOf(header);
+  assert.ok(headerText.includes('修仙历世') && headerText.includes('从此刻起，字句皆为修行。'), 'title and tagline sit at the very top');
+  assert.ok(!headerText.includes('合体') && !headerText.includes('用量'), 'the realm strip left the header');
+  const heroText = textOf(hero);
+  assert.ok(heroText.includes('白鹿'), 'the character name stays in the hero card');
+  assert.ok(heroText.includes('合体'), 'the realm name moved into the hero card');
+  assert.equal(findAll(hero, node => hasClass(node, 'xiu-btn') && textOf(node).includes('用量')).length, 1, 'the usage button follows the realm name in the card');
+  assert.ok(heroText.includes('本境 226,828,713 / 1,000,000,000 token'), 'the concrete reading stays under the progress bar with a 1-led gate');
+  assert.ok(!heroText.includes('还差') && !heroText.includes('下一境'), 'the remaining-tokens and next-realm lines stay removed');
+  assert.ok(!heroText.includes('900,000,000'), 'no 900M span is printed anywhere in the card');
+  const progress = findAll(hero, node => hasClass(node, 'xiu-progress'))[0];
+  assert.ok(progress, 'the progress bar renders inside the hero card');
+  assert.equal(progress.props['aria-valuenow'], 23, 'the bar measures 226,828,713 against the 1,000,000,000 gate');
+  assert.equal(hero.children.indexOf(progress), hero.children.length - 2, 'the reading row closes the hero card under the bar');
+  assert.ok(findAll(hero, node => hasClass(node, 'xiu-avatar')).length === 1 && findAll(hero, node => node.type === 'img').length === 0, 'with no upload the avatar falls back to the placeholder, never a bundled face');
+  checks.panelLayoutMatchesReference = 'pass';
 }
 {
   const { api } = engine();
@@ -344,15 +413,10 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
 }
 {
   const { api, storage } = engine();
-  for (const gender of ['male', 'female']) {
-    assert.equal(api.portraitPools[gender].length, 10);
-    const picked = new Set();
-    for (let index = 0; index < 10; index++) {
-      const at = api.portraitIndexFor(gender, () => (index + .5) / 10);
-      assert.equal(api.PORTRAITS[at].female, gender === 'female'); picked.add(at);
-    }
-    assert.equal(picked.size, 10, 'each gender has ten distinct portraits');
-  }
+  // 头像只认用户自己上传的那张：没有内置贴图，也没有每次加载的随机选取。
+  assert.ok(!/PORTRAITS|portraitPools|portraitIndexFor|require\.asset/.test(source), 'no bundled or random portrait code remains');
+  assert.ok(source.includes('const source = normalizeAvatar(props.customAvatar);'), 'the avatar renders only the uploaded image');
+  assert.ok(!source.includes("translate('gender')"), 'the gender picker is gone from the editor');
   const avatar = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==';
   const initial = { ...defaultData(), legacyEarnedBySession: { deleted: 123456 } };
   api.configure(initial, { remote: {}, configForms: { get() { return null; } } });
@@ -375,7 +439,7 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
   assert.ok(cleared.character.updatedAt > 0);
   assert.equal(api.mergeData(api.data, cleared).character.avatar, '');
   assert.equal(api.mergeData(cleared, api.data).character.avatar, '');
-  checks.genderPortraitPoolsAndAvatarCropPersistenceReset = 'pass';
+  checks.uploadOnlyAvatarCropPersistenceReset = 'pass';
 }
 {
   const avatar = 'data:image/webp;base64,UklGRg==';
@@ -492,23 +556,19 @@ assert.ok(!/xiu-widget-text[\s\S]{0,400}?realm\.within/.test(source), 'the badge
   bare.api.configure(defaultData(), {});
   bare.api.togglePanel();
   assert.equal(bare.api.panelVisibility.visible, false, 'a missing layout must not flip the signal');
+  assert.ok(source.includes("window.addEventListener('pointermove', move, { passive: false })"), 'the badge drag is tracked on the window so the pointer may leave the badge');
+  assert.ok(source.includes("window.addEventListener('pointercancel', end)"), 'an interrupted touch settles the badge instead of freezing the drag');
+  assert.ok(/\.xiu-widget\{[^}]*touch-action:none/.test(source), 'touch-action:none keeps the badge drag from turning into a page scroll');
+  assert.ok(!/onPointerMove: moveDrag/.test(source), 'the badge no longer depends on pointer move events landing on itself');
+  assert.ok(/\.xiu-overlay\{position:fixed/.test(source), 'the badge is fixed to the viewport so a zero-sized overlay host cannot pin it');
+  assert.ok(source.includes('frame = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }'), 'a zero-sized overlay host falls back to the viewport');
   checks.widgetToggleReturnsToSession = 'pass';
 }
 {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/portraits/SOURCES.json'), 'utf8'));
-  const { api } = engine(); const requireLocal = createRequire(path.join(root, 'package.json'));
-  assert.equal(pkg.exports['./assets/*'], './lib/assets/*'); assert.equal(manifest.portraits.length, 20);
-  assert.equal(new Set(manifest.portraits.map(item => item.sha256)).size, 20);
-  for (const [index, item] of manifest.portraits.entries()) {
-    const filename = path.basename(item.assetFile), bytes = fs.readFileSync(path.join(root, item.assetFile));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256);
-    assert.ok(filename.endsWith('-' + createHash('sha1').update(bytes).digest('hex').slice(0, 12) + '.webp'));
-    assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
-    assert.equal(requireLocal.resolve(pkg.name + '/assets/portraits/' + filename), path.join(root, item.assetFile));
-    assert.equal(api.PORTRAITS[index].src, item.assetURL); assert.equal(api.PORTRAITS[index].female, item.gender === 'female');
-    assert.ok(['CC-BY-3.0', 'CC-BY-SA-3.0'].includes(item.license)); assert.ok(item.artist && item.sourceURL && item.attribution);
-  }
-  checks.portraitAssetsLicensesAndContentRevisions = 'pass';
+  assert.equal(pkg.exports['./assets/*'], undefined, 'the package no longer exports portrait artwork');
+  assert.ok(!(pkg.files || []).includes('lib/assets'), 'portrait files are not shipped');
+  assert.ok(!source.includes('require.asset('), 'the Client never resolves bundled artwork');
+  checks.noBundledPortraits = 'pass';
 }
 {
   const harness = engine();

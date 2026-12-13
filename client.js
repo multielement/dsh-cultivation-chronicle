@@ -14,10 +14,11 @@ window.__ModuleLoader__.load({
     const STYLE = `
       .xiu-panel,.xiu-panel *,.xiu-modal-backdrop,.xiu-modal-backdrop *{box-sizing:border-box}.xiu-panel{min-width:0;min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,3vw,28px);padding-bottom:max(20px,env(safe-area-inset-bottom,0px));color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base);font:inherit}
       .xiu-shell{width:100%;max-width:820px;margin:auto;display:grid;gap:16px;grid-template-rows:auto auto minmax(132px,1fr);min-height:100%}.xiu-row,.xiu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .xiu-top-title{justify-content:center}.xiu-masthead{display:grid;justify-items:center;gap:4px;text-align:center;max-width:100%}.xiu-masthead .xiu-sub{margin-top:0}
       .xiu-title{font-size:22px;font-weight:750;letter-spacing:.08em}.xiu-sub,.xiu-muted{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.65}.xiu-sub{margin-top:5px}
       .xiu-card{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:18px;padding:20px}
       .xiu-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,var(--dsw-alias-bg-layer-1)),var(--dsw-alias-bg-layer-1))}
-      .xiu-person{display:flex;align-items:center;gap:16px;margin-bottom:20px}.xiu-avatar{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);padding:4px;cursor:pointer;line-height:0;border-radius:50%;flex:none}
+      .xiu-person{display:flex;align-items:center;gap:16px;margin-bottom:14px}.xiu-avatar{border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);padding:4px;cursor:pointer;line-height:0;border-radius:50%;flex:none}
       .xiu-name{font-size:20px;font-weight:750;letter-spacing:.06em;overflow-wrap:anywhere}.xiu-person-info{min-width:0;flex:1}
       .xiu-btn{box-sizing:border-box;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);font:inherit;font-size:12px;cursor:pointer}
       .xiu-btn.primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);border-color:transparent}.xiu-btn:disabled{opacity:.55;cursor:wait}
@@ -26,7 +27,7 @@ window.__ModuleLoader__.load({
       .xiu-realm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.xiu-btn.xiu-stats-trigger{display:inline-flex;align-items:center;gap:5px;padding:5px 2px;border:0;background:transparent;border-radius:6px;font-size:11px;min-height:30px;color:var(--dsw-alias-label-secondary)}.xiu-stats-trigger:hover{color:var(--dsw-alias-brand-primary)}
       .xiu-realm-name{font-size:25px;font-weight:800;letter-spacing:.1em;border-bottom:1px dashed transparent;transition:border-color .15s}.xiu-realm-trigger:hover .xiu-realm-name,.xiu-realm-trigger[aria-expanded=true] .xiu-realm-name{border-bottom-color:var(--dsw-alias-border-l1)}
       .xiu-realm-list{list-style:none;padding:12px 0 0;margin:10px 0 14px;border-top:1px solid var(--dsw-alias-border-l1);display:grid;gap:5px}.xiu-realm-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;border-radius:9px;font-size:12px}.xiu-realm-row.current{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent);color:var(--dsw-alias-brand-primary)}.xiu-realm-row.future{color:var(--dsw-alias-label-secondary)}
-      .xiu-progress{height:6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);overflow:hidden;margin:14px 0 10px}.xiu-progress>i{display:block;height:100%;border-radius:inherit;background:var(--dsw-alias-brand-primary);transition:width .3s ease}.xiu-num{font-variant-numeric:tabular-nums}.xiu-progress-label{font-size:13px;font-weight:600}
+      .xiu-progress{height:6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);overflow:hidden;margin:16px 0 12px}.xiu-progress>i{display:block;height:100%;border-radius:inherit;background:var(--dsw-alias-brand-primary);transition:width .3s ease}.xiu-num{font-variant-numeric:tabular-nums}.xiu-progress-label{font-size:13px;font-weight:600}
       .xiu-section-title{font-size:15px;font-weight:700;margin:0}
       .xiu-modal-backdrop.xiu-stats-backdrop{background:color-mix(in srgb,var(--dsw-alias-label-primary) 14%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
       .xiu-modal.xiu-stats-modal{width:min(740px,100%);max-height:min(820px,calc(100dvh - 32px));display:grid;gap:20px;overflow:auto;overscroll-behavior:contain;color:var(--dsw-alias-label-primary);background:linear-gradient(145deg,color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,transparent),color-mix(in srgb,var(--dsw-alias-bg-layer-2) 76%,transparent));backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));border-radius:24px;padding:24px;box-shadow:0 20px 70px color-mix(in srgb,var(--dsw-alias-label-primary) 12%,transparent)}
@@ -67,16 +68,16 @@ window.__ModuleLoader__.load({
       @media(pointer:coarse){.xiu-btn,.xiu-choice,.xiu-widget,.xiu-file::file-selector-button{min-height:44px}.xiu-btn.xiu-stats-trigger{min-height:44px}.xiu-stats-modal .xiu-stats-close{width:44px;min-height:44px}.xiu-realm-trigger{min-height:44px}.xiu-stat-select,.xiu-stat-input{min-height:44px}.xiu-crop input{min-height:36px}}
       @media(max-width:380px){.xiu-person{flex-wrap:wrap}.xiu-person-info{min-width:100px}.xiu-card{padding:12px}.xiu-panel{padding:12px}.xiu-title{font-size:20px}}
       @media(max-height:540px){.xiu-modal-backdrop{place-items:start center}.xiu-avatar-preview{padding:8px 0}.xiu-avatar-preview .xiu-avatar-image,.xiu-avatar-preview svg{width:80px;height:80px}}
-      .xiu-overlay{position:absolute;z-index:80;top:max(var(--dsh-frame-overlay-top,12px),env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));pointer-events:none;max-width:min(148px,calc(100% - 24px))}.xiu-widget{box-sizing:border-box;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer;text-align:left;touch-action:none;user-select:none;max-width:100%;min-height:36px}.xiu-widget-text{min-width:0;display:grid;gap:1px}.xiu-widget-text strong{font-size:11px;line-height:1.2;font-weight:650}.xiu-widget-text small{font-size:9px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);white-space:nowrap}.xiu-widget.returning .xiu-widget-text strong::after{content:' ↩';color:var(--dsw-alias-brand-primary);font-weight:700}
+      .xiu-overlay{position:fixed;z-index:80;top:max(var(--dsh-frame-overlay-top,12px),env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));pointer-events:none;max-width:min(148px,calc(100% - 24px))}.xiu-widget{box-sizing:border-box;pointer-events:auto;display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer;text-align:left;touch-action:none;user-select:none;max-width:100%;min-height:36px}.xiu-widget-text{min-width:0;display:grid;gap:1px}.xiu-widget-text strong{font-size:11px;line-height:1.2;font-weight:650}.xiu-widget-text small{font-size:9px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);white-space:nowrap}.xiu-widget.returning .xiu-widget-text strong::after{content:' ↩';color:var(--dsw-alias-brand-primary);font-weight:700}
       .xiu-avatar-image{display:block;object-fit:cover;flex-shrink:0;border-radius:50%;background:var(--dsw-alias-bg-layer-2)}.xiu-avatar-preview{display:grid;justify-items:center;gap:12px;padding:20px 0 12px}.xiu-avatar-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}.xiu-file{max-width:100%;font:inherit;font-size:12px}.xiu-file::file-selector-button{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:9px 12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);font:inherit;cursor:pointer;margin-right:10px}.xiu-crop{display:grid;gap:6px;margin:12px 0}.xiu-crop input{width:100%;accent-color:var(--dsw-alias-brand-primary)}.xiu-avatar-status{min-height:20px;margin:8px 0 12px;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary)}.xiu-avatar-status.error{color:var(--dsw-alias-state-error-primary)}
-      @media(max-width:520px){.xiu-card{padding:16px}.xiu-person{gap:12px}.xiu-top{gap:8px}.xiu-realm-name{font-size:23px}.xiu-person .xiu-btn{margin-left:auto}.xiu-realm-row{padding:8px 4px}.xiu-realm-row span:last-child{text-align:right}.xiu-stats-grid{grid-template-columns:minmax(0,1fr)}.xiu-stats-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xiu-modal{padding:18px}.xiu-modal.xiu-stats-modal{padding:18px;gap:16px;border-radius:20px}.xiu-stats-metric{padding:12px}.xiu-stats-summary{gap:8px}.xiu-stats-grid{gap:16px}}
+      @media(max-width:520px){.xiu-card{padding:16px}.xiu-person{gap:12px}.xiu-top{gap:8px}.xiu-top-title{padding-top:44px}.xiu-realm-name{font-size:23px}.xiu-person .xiu-btn{margin-left:auto}.xiu-realm-row{padding:8px 4px}.xiu-realm-row span:last-child{text-align:right}.xiu-stats-grid{grid-template-columns:minmax(0,1fr)}.xiu-stats-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xiu-modal{padding:18px}.xiu-modal.xiu-stats-modal{padding:18px;gap:16px;border-radius:20px}.xiu-stats-metric{padding:12px}.xiu-stats-summary{gap:8px}.xiu-stats-grid{gap:16px}}
     `;
     const ZH = {
       panel: '修仙历世', title: '修仙历世', tagline: '从此刻起，字句皆为修行。', progress: '当前境界进度', currentRealm: '当前境界', completedRealm: '已历',
       realmEntry: '升级累计需要', tokenUnit: 'token', noNext: '已至飞升', nextRealm: '下一境', editCharacter: '设定人物', gender: '性别',
       male: '男修', female: '女修', name: '道号', namePlaceholder: '给修士起一个道号', save: '保存', cancel: '取消',
-      close: '关闭', openPanel: '打开修仙历世', backToSession: '返回当前会话', saving: '正在同步存档', appearanceNote: '默认头像按性别随机显示，也可上传自己的图片。保存后生效。', uploadAvatar: '上传头像',
-      resetAvatar: '恢复随机头像', avatarHint: 'PNG、JPG、WebP，最大 8 MB；图片在本机裁剪压缩。', avatarCrop: '调整取景位置', avatarProcessing: '正在处理头像…', avatarReady: '自定义头像已就绪，保存后应用。', avatarTypeError: '请选择 PNG、JPG 或 WebP 图片。',
+      close: '关闭', openPanel: '打开修仙历世', backToSession: '返回当前会话', saving: '正在同步存档', appearanceNote: '头像只认你自己上传的图片，没有默认图；保存后生效。', uploadAvatar: '上传头像',
+      resetAvatar: '移除头像', avatarHint: 'PNG、JPG、WebP，最大 8 MB；图片在本机裁剪压缩。', avatarCrop: '调整取景位置', avatarProcessing: '正在处理头像…', avatarReady: '自定义头像已就绪，保存后应用。', avatarTypeError: '请选择 PNG、JPG 或 WebP 图片。',
       avatarSizeError: '图片超过 8 MB，请换一张较小的图片。', avatarReadError: '图片读取失败，请换一张图片。', avatarDimensionsError: '图片像素过大，请使用不超过 4000 万像素的图片。', avatarSaveError: '存档未保存：本机空间或存储权限不足。头像草稿已保留，请重试保存。',
       gallery: '修行图录', galleryHint: '原图直传，不压缩不缩放，最多 12 张；图片存在本机，长按或点击查看大图。', galleryEmpty: '还没有图片，点这里添加。', galleryClear: '清空图录', galleryRemove: '删除这张图片', galleryLimit: '图录最多 12 张图片。', galleryProcessing: '正在读取图片…', galleryTypeError: '请选择 PNG、JPG、WebP、GIF、BMP 或 AVIF 图片。', gallerySizeError: '单张图片不能超过 24 MB。', galleryReadError: '图片读取失败，请换一张。', galleryStoreError: '本机存储写入失败，图片未能保存。', realmDetails: '查看境界详情', viewImage: '查看大图', zoomIn: '放大', zoomOut: '缩小', zoomReset: '复位缩放', prevImage: '上一张', nextImage: '下一张', viewerHint: '滚轮或双指缩放，拖动可平移，左右滑动切换图片。', toNext: '距', thisRealm: '本境', remaining: '还差', tokenStats: 'Token 用量统计', statsPeriod: '统计周期', periodAll: '全部', invalidQueryDate: '请输入有效的查询日期。', periodDay: '按日', periodMonth: '按月', periodYear: '按年', queryDate: '查询日期', totalUsed: '总用量', modelUsage: '模型用量', dailyUsage: '每日用量', noUsageRecords: '所选周期暂无统计记录。', usageSinceUpdate: '历史修为保留在累计总量；按日期和模型只统计本功能启用后记录的新增长量，不回填旧档。', unknownModel: '未知模型', tokenStatsShort: '用量', lifetimeUsage: '全部累计用量', periodUsage: '所选周期用量', datedUsageTotal: '已按日期记录', modelShare: '模型累计占比', modelShareHint: '占全部累计用量的比例，不随查询日期改变。', legacyUsage: '历史未归类用量', legacyUsageHint: '旧存档缺少模型信息，单独计入累计总量。', datedUsageHint: '仅统计已按日期记录的用量；旧存档保留在累计总量，不回填日期。', periodModelUsage: '本期', statsLoading: '正在读取存档与用量统计…', statsProfileError: '云端存档读取或同步失败，当前显示本机数据。', statsCacheError: '本机缓存不可用，部分统计更新可能无法保存。',
     };
@@ -84,8 +85,8 @@ window.__ModuleLoader__.load({
       panel: 'Cultivation chronicle', title: 'Cultivation chronicle', tagline: 'Every new word begins another step.', progress: 'Current realm progress', currentRealm: 'Current realm', completedRealm: 'Passed',
       realmEntry: 'Cumulative cultivation required', tokenUnit: 'tokens', noNext: 'Ascension reached', nextRealm: 'Next realm', editCharacter: 'Edit character', gender: 'Gender',
       male: 'Male', female: 'Female', name: 'Name', namePlaceholder: 'Name your cultivator', save: 'Save', cancel: 'Cancel',
-      close: 'Close', openPanel: 'Open cultivation chronicle', backToSession: 'Back to current chat', saving: 'Syncing your save', appearanceNote: 'Default portraits are random within your selected gender. Upload your own image and save to apply it.', uploadAvatar: 'Upload avatar',
-      resetAvatar: 'Restore random avatar', avatarHint: 'PNG, JPG or WebP, up to 8 MB. Cropping and compression happen locally.', avatarCrop: 'Adjust crop position', avatarProcessing: 'Processing avatar…', avatarReady: 'Your custom avatar is ready. Save to apply it.', avatarTypeError: 'Choose a PNG, JPG or WebP image.',
+      close: 'Close', openPanel: 'Open cultivation chronicle', backToSession: 'Back to current chat', saving: 'Syncing your save', appearanceNote: 'Only your own uploaded image is used for the avatar; save to apply it.', uploadAvatar: 'Upload avatar',
+      resetAvatar: 'Remove avatar', avatarHint: 'PNG, JPG or WebP, up to 8 MB. Cropping and compression happen locally.', avatarCrop: 'Adjust crop position', avatarProcessing: 'Processing avatar…', avatarReady: 'Your custom avatar is ready. Save to apply it.', avatarTypeError: 'Choose a PNG, JPG or WebP image.',
       avatarSizeError: 'The image exceeds 8 MB. Choose a smaller image.', avatarReadError: 'The image could not be read. Choose another image.', avatarDimensionsError: 'Use an image with no more than 40 million pixels.', avatarSaveError: 'Save failed: local storage is full or unavailable. Your draft is kept; retry saving.',
       gallery: 'Gallery', galleryHint: 'Uploaded untouched: no compression, no downscaling, up to 12 images. Files stay on this device; tap a tile for the full-size viewer.', galleryEmpty: 'No images yet. Tap here to add one.', galleryClear: 'Clear gallery', galleryRemove: 'Remove this image', galleryLimit: 'The gallery holds at most 12 images.', galleryProcessing: 'Reading images…', galleryTypeError: 'Choose a PNG, JPG, WebP, GIF, BMP or AVIF image.', gallerySizeError: 'A single image cannot exceed 24 MB.', galleryReadError: 'That image could not be read. Choose another.', galleryStoreError: 'Local storage rejected the image; it was not saved.', realmDetails: 'View realm details', viewImage: 'View full size', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomReset: 'Reset zoom', prevImage: 'Previous image', nextImage: 'Next image', viewerHint: 'Pinch or scroll to zoom, drag to pan, swipe left or right to switch images.', toNext: 'next', thisRealm: 'This realm', remaining: 'Remaining', tokenStats: 'Token usage', statsPeriod: 'Period', periodAll: 'All time', invalidQueryDate: 'Enter a valid query date.', periodDay: 'Day', periodMonth: 'Month', periodYear: 'Year', queryDate: 'Date', totalUsed: 'Total used', modelUsage: 'Usage by model', dailyUsage: 'Daily usage', noUsageRecords: 'No usage was recorded for this period.', usageSinceUpdate: 'Lifetime cultivation keeps older totals; dated and model-level usage includes only new increments observed after this feature was enabled, with no backfill.', unknownModel: 'Unknown model', tokenStatsShort: 'Usage', lifetimeUsage: 'All-time total', periodUsage: 'Selected period', datedUsageTotal: 'Recorded with dates', modelShare: 'All-time model shares', modelShareHint: 'Share of the all-time total, independent of the date filter.', legacyUsage: 'Unattributed historical usage', legacyUsageHint: 'Older saves lack model details; this usage remains part of the all-time total.', datedUsageHint: 'Only usage recorded with dates; older saves remain in the lifetime total and are not backfilled.', periodModelUsage: 'This period', statsLoading: 'Loading save and token statistics…', statsProfileError: 'Cloud save could not be read or synced; showing local data.', statsCacheError: 'Local cache is unavailable; some statistics updates may not be saved.',
     };
@@ -525,7 +526,9 @@ window.__ModuleLoader__.load({
       return { index, name: REALMS[index], within: index === GATES.length ? 0 : value - previous, requirement, threshold };
     }
     function cumulativeGate(index) { return index > 0 && index <= GATES.length ? GATES[index - 1] : 0; }
-    function percentFor(total) { const realm = realmFor(total); return realm.requirement ? Math.min(100, Math.max(0, realm.within / realm.requirement * 100)) : 100; }
+    // Every realm gate is a tenfold absolute total, so the bar always measures the lifetime
+    // total against the gate the realm sits under (1,000,000,000 for 合体), never a span.
+    function percentFor(total) { const realm = realmFor(total); return realm.threshold ? Math.min(100, Math.max(0, safeInt(total) / realm.threshold * 100)) : 100; }
     // Fixed column tiers keep the tile grid inside the card: three rows at most, so the
     // gallery can never push past the bottom of the panel no matter how many images exist.
     function galleryLayout(count) {
@@ -681,11 +684,11 @@ window.__ModuleLoader__.load({
     function queryDateKey(value, unit) {
       return normalizeDateKey(unit === 'year' && /^\d{4}$/.test(value) ? `${value}-01-01` : unit === 'month' && /^\d{4}-\d{2}$/.test(value) ? `${value}-01` : unit === 'day' ? value : '');
     }
-    // Both clients read the same interval: what this realm has earned against what it needs.
-    // The absolute gate is shown separately so a 900M span is never mistaken for lifetime total.
+    // A realm gate is always a 1 followed by zeros; print the lifetime total against that gate
+    // so 226.8M inside 合体 reads 226,828,713 / 1,000,000,000 instead of a 900M span.
     function progressText(total) {
       const realm = realmFor(total);
-      return realm.requirement ? `${formatNumber(realm.within)} / ${formatNumber(realm.requirement)}` : translate('noNext');
+      return realm.threshold ? `${formatNumber(total)} / ${formatNumber(realm.threshold)}` : translate('noNext');
     }
     // The compact badge answers a different question than the panel: how much has been earned
     // in total against the absolute gate of the next realm. Never the interval, never a percent.
@@ -693,38 +696,7 @@ window.__ModuleLoader__.load({
       const realm = realmFor(total);
       return realm.requirement ? `${compactNumber(total)} / ${compactNumber(realm.threshold)}` : translate('noNext');
     }
-    // Choose artwork once per Client module; every rendered avatar shares it.
-    const PORTRAITS = [
-      { name: "黑发白领术师", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-01-dark-haired-mage-f47e874c76da.webp") },
-      { name: "金发棕袍医者", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-02-blond-robed-healer-1d1d465866da.webp") },
-      { name: "银发红衣行者", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-03-silver-haired-wanderer-548061356887.webp") },
-      { name: "金发绿衣旅人", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-04-blond-traveler-3063a6fb932b.webp") },
-      { name: "赤发锁甲卫士", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-05-red-haired-guard-21594ddbc346.webp") },
-      { name: "银甲红发骑士", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-06-silver-armored-knight-d4d21bde3fee.webp") },
-      { name: "棕发蓄须商人", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-07-bearded-merchant-5a2817ea0dd3.webp") },
-      { name: "金甲老将", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-08-golden-armored-general-6114cd23e669.webp") },
-      { name: "Trevor", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-09-trevor-fighter-cff6b8b7df70.webp") },
-      { name: "戴帽围巾侠客", female: false, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/male-10-scarfed-bandit-6b4800662567.webp") },
-      { name: "银发青衣术师", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-01-silver-haired-alchemist-3c0ac5556c02.webp") },
-      { name: "黑发青领旅人", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-02-black-haired-traveler-c1b45ad88839.webp") },
-      { name: "金发蓝衣侍者", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-03-blond-attendant-96632dfc8e03.webp") },
-      { name: "金发花饰贵女", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-04-golden-haired-noble-b3781e8b5940.webp") },
-      { name: "赤发精灵弓手", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-05-auburn-elf-archer-04793ace5043.webp") },
-      { name: "浅发精灵游侠", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-06-blond-elf-ranger-d031a6272b30.webp") },
-      { name: "红衣长发女侠", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-07-red-dressed-lady-222d47003a29.webp") },
-      { name: "银发暗精灵", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-08-silver-haired-dark-elf-db764aed4803.webp") },
-      { name: "橙发青衣术师", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-09-auburn-twin-ribbon-e49aa8cb536d.webp") },
-      { name: "墨发披风游侠", female: true, src: require.asset("plugins/@local/dsh-cultivation-chronicle/assets/portraits/female-10-dark-haired-ranger-441c92170330.webp") },
-    ];
-    const portraitPools = {
-      male: PORTRAITS.map((portrait, index) => portrait.female ? null : index).filter(index => index !== null),
-      female: PORTRAITS.map((portrait, index) => portrait.female ? index : null).filter(index => index !== null),
-    };
-    function portraitIndexFor(gender, random = Math.random) {
-      const pool = portraitPools[gender === 'female' ? 'female' : 'male'];
-      return pool[Math.min(pool.length - 1, Math.floor(Math.max(0, random()) * pool.length))];
-    }
-    const activePortraitIndex = { male: portraitIndexFor('male'), female: portraitIndexFor('female') };
+    // Portraits come only from the user's own upload: no bundled artwork and no random pick.
     function svgAvatar(_gender, size) {
       return h('svg', { viewBox: '0 0 100 100', width: size, height: size, 'aria-hidden': true, focusable: false, style: { display: 'block', borderRadius: '50%', background: 'var(--dsw-alias-bg-layer-2)', flexShrink: 0 } },
         h('circle', { cx: 68, cy: 28, r: 12, fill: 'var(--dsw-alias-brand-primary)', opacity: .2 }),
@@ -733,10 +705,8 @@ window.__ModuleLoader__.load({
     }
     function Avatar(props) {
       const [failedSource, setFailedSource] = React.useState('');
-      const selectedGender = props.gender === 'female' ? 'female' : 'male';
-      const portrait = PORTRAITS[activePortraitIndex[selectedGender]];
-      const source = normalizeAvatar(props.customAvatar) || portrait.src || '';
-      if (!source || failedSource === source) return svgAvatar(selectedGender, props.size);
+      const source = normalizeAvatar(props.customAvatar);
+      if (!source || failedSource === source) return svgAvatar(props.gender, props.size);
       return h('img', { className: 'xiu-avatar-image', src: source, alt: '', 'aria-hidden': true, width: props.size, height: props.size, decoding: 'async', draggable: false, onError: () => setFailedSource(source) });
     }
     function avatar(gender, size, customAvatar = '') { return h(Avatar, { gender, size, customAvatar }); }
@@ -799,13 +769,17 @@ window.__ModuleLoader__.load({
       const view = useGame(), anchor = React.useRef(null), drag = React.useRef(null), dragged = React.useRef(false), pointRef = React.useRef(null);
       const [point, setPoint] = React.useState(null);
       const inPanel = usePanelVisible();
-      const realm = realmFor(view.totalTokens), percent = percentFor(view.totalTokens);
+      const realm = realmFor(view.totalTokens);
       const positionKey = `${CACHE_KEY}.widget-position`;
       function geometry() {
         const element = anchor.current;
         if (!element || !element.parentElement) return null;
         const parent = element.closest('[data-shell-overlay]') || element.parentElement;
-        return { element, parent, frame: parent.getBoundingClientRect(), size: element.getBoundingClientRect(), topInset: parseFloat(getComputedStyle(element).getPropertyValue('--dsh-frame-overlay-top')) || 12 };
+        let frame = parent.getBoundingClientRect();
+        // A zero-sized overlay host must not pin the badge in a corner: fall back to the viewport,
+        // which matches the fixed positioning of .xiu-overlay.
+        if (!(frame.width > 1) || !(frame.height > 1)) frame = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+        return { element, parent, frame, size: element.getBoundingClientRect(), topInset: parseFloat(getComputedStyle(element).getPropertyValue('--dsh-frame-overlay-top')) || 12 };
       }
       function place(next, persist) {
         pointRef.current = next;
@@ -833,31 +807,51 @@ window.__ModuleLoader__.load({
         if (event.button !== 0) return;
         const info = geometry(); if (!info) return;
         dragged.current = false;
-        drag.current = { id: event.pointerId, clientX: event.clientX, clientY: event.clientY, x: info.size.left - info.frame.left, y: info.size.top - info.frame.top };
-        event.currentTarget.setPointerCapture(event.pointerId);
+        drag.current = { id: event.pointerId, clientX: event.clientX, clientY: event.clientY, x: info.size.left - info.frame.left, y: info.size.top - info.frame.top, element: event.currentTarget };
+        try { event.currentTarget.setPointerCapture?.(event.pointerId); } catch (_error) {}
       }
       function moveDrag(event) {
         const current = drag.current; if (!current || current.id !== event.pointerId) return;
         const dx = event.clientX - current.clientX, dy = event.clientY - current.clientY;
         if (!dragged.current && Math.hypot(dx, dy) < 6) return;
         dragged.current = true;
+        if (event.cancelable) event.preventDefault?.();
         const info = geometry(); if (info) place(clampWidgetPoint({ x: current.x + dx, y: current.y + dy }, info.frame, info.size, info.topInset), false);
       }
       function endDrag(event) {
-        if (!drag.current || drag.current.id !== event.pointerId) return;
+        const current = drag.current; if (!current || current.id !== event.pointerId) return;
+        const element = current.element;
         drag.current = null;
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+        try { if (element && typeof element.hasPointerCapture === 'function' && element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId); } catch (_error) {}
         if (dragged.current && pointRef.current) place(pointRef.current, true);
       }
+      // Pointer capture alone is unreliable inside the Android WebView: a finger that slides off
+      // the badge would stop the drag and never settle the new position. Track it on the window.
+      const dragHandlers = React.useRef(null);
+      dragHandlers.current = { move: moveDrag, end: endDrag };
+      React.useEffect(() => {
+        function move(event) { dragHandlers.current?.move(event); }
+        function end(event) { dragHandlers.current?.end(event); }
+        window.addEventListener('pointermove', move, { passive: false });
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+        return () => {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', end);
+          window.removeEventListener('pointercancel', end);
+        };
+      }, []);
       return h(React.Fragment, null, styles(),
         h('div', { className: 'xiu-overlay', ref: anchor, style: point ? { left: point.x, top: point.y, right: 'auto' } : undefined },
-          h('button', { className: `xiu-widget${inPanel ? ' returning' : ''}`, type: 'button', 'data-mobile-nav-dragging': '', onPointerDown: startDrag, onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: endDrag, onClick: () => { if (!dragged.current) togglePanel(); dragged.current = false; }, title: `${view.data.character.name} · ${translate(inPanel ? 'backToSession' : 'openPanel')}`, 'aria-label': `${translate(inPanel ? 'backToSession' : 'openPanel')} · ${realm.name} · ${widgetProgress(view.totalTokens)}` },
+          h('button', { className: `xiu-widget${inPanel ? ' returning' : ''}`, type: 'button', 'data-mobile-nav-dragging': '', onPointerDown: startDrag, onClick: () => { if (!dragged.current) togglePanel(); dragged.current = false; }, title: `${view.data.character.name} · ${translate(inPanel ? 'backToSession' : 'openPanel')}`, 'aria-label': `${translate(inPanel ? 'backToSession' : 'openPanel')} · ${realm.name} · ${widgetProgress(view.totalTokens)}` },
             avatar(view.data.character.gender, 24, view.data.character.avatar), h('span', { className: 'xiu-widget-text' }, h('strong', null, realm.name), h('small', null, widgetProgress(view.totalTokens))))),
       );
     }
     function CharacterEditor(props) {
       const view = useGame();
-      const [name, setName] = React.useState(view.data.character.name), [gender, setGender] = React.useState(view.data.character.gender);
+      const [name, setName] = React.useState(view.data.character.name);
+      // Gender stays in the save for archive compatibility; it no longer selects any artwork.
+      const gender = view.data.character.gender;
       const [customAvatar, setCustomAvatar] = React.useState(view.data.character.avatar), [position, setPosition] = React.useState(.35), [processing, setProcessing] = React.useState(false), [saving, setSaving] = React.useState(false), [error, setError] = React.useState('');
       const [gallery, setGallery] = React.useState(() => normalizeGallery(view.data.character.gallery)), [galleryBusy, setGalleryBusy] = React.useState(false);
       const root = React.useRef(null), nameInput = React.useRef(null), fileInput = React.useRef(null), galleryInput = React.useRef(null), original = React.useRef(null), pendingDecode = React.useRef(null), savePending = React.useRef(false), requestId = React.useRef(0);
@@ -963,7 +957,6 @@ window.__ModuleLoader__.load({
               gallery.length ? h('div', { className: 'xiu-gallery-picks', style: { margin: '8px 0 0' } }, ...gallery.map((entry, index) => h('figure', { key: (entry && entry.id) || index },
                 h(GalleryTile, { entry }),
                 h('button', { type: 'button', className: 'xiu-gallery-remove', onClick: () => dropImage(index), disabled: saving, 'aria-label': translate('galleryRemove') }, '×')))) : null),
-            h('fieldset', { style: { border: 0, padding: 0, margin: '0 0 14px' } }, h('legend', { className: 'xiu-muted' }, translate('gender')), h('div', { className: 'xiu-choices', role: 'group', 'aria-label': translate('gender') }, ...[['male', translate('male')], ['female', translate('female')]].map(([value, label]) => h('button', { type: 'button', key: value, className: 'xiu-choice', 'aria-pressed': gender === value, disabled: saving, onClick: () => setGender(value) }, label)))),
             h('label', { className: 'xiu-muted', htmlFor: 'xiu-character-name' }, translate('name')),
             h('input', { id: 'xiu-character-name', ref: nameInput, className: 'xiu-input', value: name, maxLength: 32, disabled: saving, placeholder: translate('namePlaceholder'), onChange: event => setName(event.target.value) }),
             h('div', { className: 'xiu-row', style: { justifyContent: 'flex-end' } }, h('button', { type: 'button', className: 'xiu-btn', onClick: requestClose, disabled: saving }, translate('cancel')), h('button', { type: 'submit', className: 'xiu-btn primary', disabled: processing || saving || galleryBusy }, translate('save'))))),
@@ -1157,13 +1150,13 @@ window.__ModuleLoader__.load({
       const realm = realmFor(view.totalTokens), progress = percentFor(view.totalTokens), gallery = view.data.character.gallery;
       return h(React.Fragment, null, styles(),
         h('main', { className: 'xiu-panel' }, h('div', { className: 'xiu-shell' },
-          h('header', { className: 'xiu-top' }, h('div', null, h('div', { className: 'xiu-title' }, translate('title')), h('div', { className: 'xiu-sub' }, translate('tagline')))),
+          // The masthead sits at the top centre; the realm name and its usage entry live in the card.
+          h('header', { className: 'xiu-top xiu-top-title' }, h('div', { className: 'xiu-masthead' }, h('div', { className: 'xiu-title' }, translate('title')), h('div', { className: 'xiu-sub' }, translate('tagline')))),
           h('section', { className: 'xiu-card xiu-hero' },
-            h('div', { className: 'xiu-person' }, h('button', { type: 'button', className: 'xiu-avatar', onClick: () => setEditor(true), 'aria-label': translate('editCharacter') }, avatar(view.data.character.gender, 76, view.data.character.avatar)), h('div', { className: 'xiu-person-info' }, h('div', { className: 'xiu-name' }, view.data.character.name))),
-            h(RealmDetails, { total: view.totalTokens, onOpenStats: () => setStatsOpen(true) }),
+            h('div', { className: 'xiu-person' }, h('button', { type: 'button', className: 'xiu-avatar', onClick: () => setEditor(true), 'aria-label': translate('editCharacter') }, avatar(view.data.character.gender, 76, view.data.character.avatar)), h('div', { className: 'xiu-person-info' }, h('div', { className: 'xiu-name' }, view.data.character.name), h(RealmDetails, { total: view.totalTokens, onOpenStats: () => setStatsOpen(true) }))),
             h('div', { className: 'xiu-progress', role: 'progressbar', 'aria-label': translate('progress'), 'aria-valuenow': Math.round(progress), 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('i', { style: { width: `${progress}%` } })),
-            h('div', { className: 'xiu-row' }, h('span', { className: 'xiu-progress-label xiu-num' }, `${translate('thisRealm')} ${progressText(view.totalTokens)}${realm.requirement ? ` ${translate('tokenUnit')}` : ''}`), h('span', { className: 'xiu-muted xiu-num' }, realm.requirement ? `${translate('remaining')} ${formatNumber(realm.threshold - view.totalTokens)}` : translate('noNext'))),
-            h('div', { className: 'xiu-sub' }, realm.requirement ? `${translate('nextRealm')} · ${REALMS[realm.index + 1]}` : translate('noNext'))),
+            // Keeps the concrete reading under the bar: 226,828,713 / 1,000,000,000 token.
+            h('div', { className: 'xiu-row' }, h('span', { className: 'xiu-progress-label xiu-num' }, `${translate('thisRealm')} ${progressText(view.totalTokens)}${realm.threshold ? ` ${translate('tokenUnit')}` : ''}`))),
 
           h('section', { className: 'xiu-card xiu-gallery-card', 'aria-label': translate('gallery') },
             h('div', { className: 'xiu-gallery-head' }, h('h2', { className: 'xiu-section-title' }, translate('gallery')), h('span', { className: 'xiu-muted xiu-num' }, `${gallery.length}/${GALLERY_MAX}`)),
