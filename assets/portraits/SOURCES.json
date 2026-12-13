@@ -15,7 +15,7 @@
     "licenseVerification": "逐一读取OpenGameArt资源页的License(s)及Copyright/Attribution Notice，不以搜索合集标签代替许可。",
     "packaging": "20 WebP images with content-revision names are published under lib/assets/portraits; attribution and source records remain under assets/portraits.",
     "generation": "未使用图片生成工具，未重绘。",
-    "filePathBase": "file relative to /sdcard/Download/DSHA; assetFile relative to the plugin root; assetURL is the DSH document-relative published asset reference."
+    "filePathBase": "file relative to the archive root; assetFile relative to the plugin root; assetURL is the DSH document-relative published asset reference."
   },
   "sources": {
     "lpc1": {

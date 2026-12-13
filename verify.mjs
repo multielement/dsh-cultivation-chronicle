@@ -168,7 +168,7 @@ function findAll(node, predicate, found = []) {
 function hasClass(node, name) { return String(node && node.className || '').split(/\s+/).includes(name); }
 
 const checks = {};
-assert.equal(pkg.version, '0.7.0');
+assert.equal(pkg.version, '0.7.1');
 assert.ok(requireDsh('semver').satisfies(JSON.parse(fs.readFileSync(path.join(dshRoot, 'package.json'), 'utf8')).version, pkg.engines.dsh));
 assert.equal(requireDsh('js-yaml').load(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'))[0].insert[0].name, pkg.name);
 assert.equal(pkg.dsh.client.platform, 'web', 'Web is the GUI contract for Browser, Desktop and DSHA WebView');

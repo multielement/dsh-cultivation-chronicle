@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-cultivation-chronicle",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "description": "DSH 客户端插件「修仙历世」：把会话 token 用量折算成修仙境界进度，按模型与日期统计用量",

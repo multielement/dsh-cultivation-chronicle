@@ -36,24 +36,24 @@
 
 ## 安装
 
-要求 DSH `>=0.2.2-rc.5 <0.3.0`，客户端平台 `web`（浏览器 / Electron 桌面 / Android DSHA WebView 都算）。下例路径是本机实际使用的位置，换成你自己的插件目录即可。
+要求 DSH `>=0.2.2-rc.5 <0.3.0`，客户端平台 `web`（浏览器 / Electron 桌面 / Android DSHA WebView 都算）。下例里的 `<插件目录>` 换成你自己的绝对路径。
 
 ```bash
 git clone https://github.com/multielement/dsh-cultivation-chronicle.git \
-  /sdcard/Download/DSHA/plugins/dsh-cultivation-chronicle
+  <插件目录>/dsh-cultivation-chronicle
 ```
 
 在 profile 的 `package.json` 里挂依赖：
 
 ```json
-"@local/dsh-cultivation-chronicle": "link:/sdcard/Download/DSHA/plugins/dsh-cultivation-chronicle"
+"@local/dsh-cultivation-chronicle": "link:<插件目录>/dsh-cultivation-chronicle"
 ```
 
 再把它链进 `node_modules`，DSH 找不到实体包会跳过：
 
 ```bash
-cd /root/.dsh/profiles/web
-ln -sfn /sdcard/Download/DSHA/plugins/dsh-cultivation-chronicle \
+cd ~/.dsh/profiles/web
+ln -sfn <插件目录>/dsh-cultivation-chronicle \
   node_modules/@local/dsh-cultivation-chronicle
 ```
 
